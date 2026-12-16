@@ -2,6 +2,8 @@
 
 **Stage 8 passed the structural audit.** The engine reproduced the baseline with no edits and preserved the requested first-month changes under the tested conditions. Predictive performance remains uncertain.
 
+See the [experiment log](EXPERIMENT_LOG.md) for the reproduced Stage 7.1 and 7.2 forecast comparisons and the [reconstruction checks](DATA_RECONSTRUCTION.md) for rolling totals.
+
 ## Stage 7 — Conditional estimates
 
 The validation workbook reports 1,512 rule checks. The [evaluation script](swfl_validacion_escenarios_etapa7.py) calibrates on November 2025–April 2026, refits through April 2026 and evaluates May–October 2026 across nine cities. It supplies the seven reconstructed control changes for each target month. This tests conditional estimation with known inputs.
@@ -29,7 +31,7 @@ The horizon workbook pairs 54 hypothetical baseline rows with 54 adjusted rows f
 | 5 months | September 2026 | 4 of 14 |
 | 6 months | October 2026 | 4 of 14 |
 
-Most indicators did not improve on the benchmark. Each horizon has only one target month. See the [normalization caveat](METHODOLOGY.md). Stage 7 figures here come from the workbooks.
+Most indicators did not improve on the benchmark. Each horizon has only one target month. See the [normalization caveat](METHODOLOGY.md). The three horizon counts were reproduced with the local v3 workbook.
 
 ## Stage 8 — Reproduced audit
 

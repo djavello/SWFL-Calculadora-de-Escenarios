@@ -2,7 +2,14 @@
 
 This record follows the supplied stage labels. No release dates or version tags are inferred. Independent documentation for Stages 1–6 was unavailable. The simulator filename identifies a dependency without establishing a development history.
 
-## Unreleased — Initial public source package
+## Expanded case study — Mathematics and AI
+
+- Added the [reconstruction analysis](DATA_RECONSTRUCTION.md), [mathematical derivation](MATHEMATICAL_MODEL.md), [experiment log](EXPERIMENT_LOG.md) and [human–AI decision record](AI_ASSISTED_DEVELOPMENT.md).
+- Recovered two [hash-verified scripts](SOURCE_MANIFEST.md) and separated the optional SciPy dependency from the core requirements.
+- Rechecked 864 rolling totals, 28 baseline MAEs, 42 Ridge comparison MAEs and three horizon scores against private evidence. The original CSV-to-workbook pipeline remains unverified.
+- Preserved all six core modules and kept the additional workbooks local.
+
+## Initial public source package
 
 - Kept four evidence workbooks and their source note local under `docs/original/`.
 - Documented the local audit procedure, model assumptions, evidence and limitations in English.

@@ -1,10 +1,20 @@
 # SWFL Real Estate Data — Scenario Lab
 
-Scenario Lab compares a hypothetical housing market baseline with a user-adjusted path for one Southwest Florida city over four, five or six months. Each path tracks 14 indicators. The Stage 8 audit passed its structural checks. The results do not establish forecast accuracy or causal effects.
+**Can a housing analyst explore a change in inventory or sales when the available observations cover overlapping three-month windows?** Scenario Lab follows that question from data reconstruction to a tested scenario calculator for nine Southwest Florida cities.
 
-**Stage 8 results** · 4,185 paths · 20,925 monthly comparisons · 0 unexpected supply directions
+The most useful result came from comparing models against a simple benchmark. Ridge regression improved on the first forecast for 8 of 14 indicators, yet beat repeating the last month for only 6. The calculator therefore asks what would change **given a user’s assumptions**. The baseline is hypothetical.
 
-[Methodology](METHODOLOGY.md) · [Validation results](VALIDATION.md) · [Change history](CHANGELOG.md)
+## Research journey
+
+| Discipline | Question and method | Evidence and decision |
+| --- | --- | --- |
+| Data analytics | How much monthly information survives aggregation? Inspect 288 rolling records and align 306 estimated city-months. | [All 864 flow totals reconcile](DATA_RECONSTRUCTION.md). Many monthly paths can still fit the same totals. |
+| Applied mathematics | How can we choose a plausible path and preserve explicit edits? Combine constrained inversion, smoothing and a regularized covariance model. | [Derivation and worked example](MATHEMATICAL_MODEL.md) explain which responses are inferred and which follow from arithmetic. |
+| Machine learning | Can a learned model improve on carrying April forward? Fit 78 pooled Ridge models and compare errors on 54 reconstructed targets across cities and months. | [Experiment log](EXPERIMENT_LOG.md) records the gains, weak outputs and decision to retain a deterministic engine. |
+| Generative AI | How did the analyst direct and check AI-assisted work? The analyst set controls and acceptance criteria. ChatGPT assisted exploration and drafting. Codex helped recover and test the source. | [Decision record](AI_ASSISTED_DEVELOPMENT.md) separates human judgment, AI assistance and executable calculations. |
+| Validation | Do edits survive rounding and remain consistent across horizons? | [Stage 8](VALIDATION.md) checked 4,185 paths and 20,925 monthly rows. These checks establish internal consistency only. |
+
+[Methodology overview](METHODOLOGY.md) · [Change history](CHANGELOG.md)
 
 ## What you can explore
 
@@ -14,7 +24,7 @@ For example, the Stage 7 demonstration raises median sale price by 10% and inven
 
 ## Code map
 
-The six original Python modules share one directory because they import each other by name and resolve data paths relative to their own files. The Stage 8 entry point imports the earlier modules directly. No preliminary script runs are required.
+The six core modules and two recovered scripts share one directory because they import each other by name and resolve data paths relative to their own files. The Stage 8 entry point imports the earlier modules directly. No preliminary script runs are required.
 
 | Stage | Module | Role |
 | --- | --- | --- |
@@ -24,6 +34,13 @@ The six original Python modules share one directory because they import each oth
 | 7 | [Conservative engine](swfl_motor_escenarios_conservador_etapa7.py) | Reduce the response of two unstable outputs |
 | 7 | [Horizon extension](swfl_horizonte_4_a_6_meses_etapa7.py) | Construct a six-month baseline |
 | 8 | [Final audit](swfl_validacion_final_paso8.py) | Test scenarios and write a local report |
+
+## Recovered research scripts
+
+- [Monthly reconstruction](simulate_redfin_statistically.py) requires SciPy and the original private CSV. See [input and output requirements](DATA_RECONSTRUCTION.md).
+- [Stage 7.2 Ridge experiment](swfl_forecasting_ml_etapa7.py) uses the same local v3 workbook and dependencies as the audit. Run it separately to generate a local comparison report and exploratory projection.
+
+Both scripts match the SHA-256 digests in the [source manifest](SOURCE_MANIFEST.md). The core engine runs without either script.
 
 ## Reproduce the Stage 8 audit
 
