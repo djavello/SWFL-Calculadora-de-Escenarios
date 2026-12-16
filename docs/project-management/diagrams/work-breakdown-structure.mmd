@@ -1,0 +1,34 @@
+---
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "Arial, sans-serif"
+    primaryColor: "#F3F7FA"
+    primaryTextColor: "#102F49"
+    primaryBorderColor: "#7190A7"
+    lineColor: "#425B71"
+---
+flowchart TB
+  root["SWFL Scenario Calculator"]
+  root --- w0["1 · Data"]
+  w0 --- n00["1.1  Flow checks"]:::v
+  w0 --- n01["1.2  Source lineage"]:::p
+  root --- w1["2 · Modeling"]
+  w1 --- n10["2.1  Benchmarks"]:::v
+  w1 --- n11["2.2  Conditional engine"]:::v
+  root --- w2["3 · Validation"]
+  w2 --- n20["3.1  Structural audit"]:::v
+  w2 --- n21["3.2  Web parity"]:::p
+  root --- w3["4 · Interface"]
+  w3 --- n30["4.1  Prototype"]:::v
+  w3 --- n31["4.2  Field mapping"]:::p
+  w3 --- n32["4.3  Integration check"]:::p
+  root --- w4["5 · Governance"]
+  w4 --- n40["5.1  Scientific diagram"]:::v
+  w4 --- n41["5.2  Dashboard diagrams"]:::v
+  w4 --- n42["5.3  Management records"]:::v
+  w4 --- n43["5.4  Historical recovery"]:::p
+  w4 --- n44["5.5  Publication check"]:::v
+  classDef v fill:#E8F6F2,stroke:#338375
+  classDef p fill:#FFF8E9,stroke:#B88737,stroke-dasharray:5 3
+  classDef r fill:#F3F7FA,stroke:#7190A7

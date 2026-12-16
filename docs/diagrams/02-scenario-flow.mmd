@@ -1,0 +1,37 @@
+---
+config:
+  theme: base
+  themeCSS: ".nodeLabel { font-family: Arial, sans-serif; color: #17344c; }"
+  themeVariables:
+    fontFamily: "Arial, sans-serif"
+    fontSize: "16px"
+    lineColor: "#425B71"
+  block:
+    padding: 42
+---
+block-beta
+  columns 3
+  %% Scenario Calculation and Data Flow
+  %% Month one applies user edits. Later months retain 70% of the realized transformed shift. Each month is checked before results are recorded.
+  reference["01 · Reference data<br/>City baseline by month<br/>Recent sales history"]
+  edit["02 · User edits<br/>Percentage or absolute values<br/>Round adjusted home counts"]
+  infer["03 · Multivariate response<br/>Solve for conditional shifts<br/>Weight, cap and restore edits"]
+  result["06 · Record results<br/>Baseline and scenario values<br/>14 indicators for each month"]
+  supply["05 · Recalculate supply<br/>Inventory and trailing sales<br/>Require positive sales volume"]
+  checks["04 · Consistency checks<br/>Convert shifts to levels<br/>Bound shares and round counts"]
+  space
+  nextMonth["Next month · Within horizon<br/>Retain 70% of the realized shift<br/>in transformed space"]
+  space
+  reference --> edit
+  edit --> infer
+  infer --> checks
+  checks --> supply
+  supply --> result
+  result --> nextMonth
+  nextMonth --> checks
+  classDef core fill:#F3F7FA,stroke:#7190A7,color:#102F49
+  classDef verified fill:#E8F6F2,stroke:#338375,color:#0B5248
+  classDef blue fill:#E9EFF7,stroke:#7891AA,color:#143550
+  class reference,edit,infer,supply,checks core
+  class result verified
+  class nextMonth blue

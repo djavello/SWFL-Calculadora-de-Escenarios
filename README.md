@@ -12,6 +12,52 @@ The most useful result came from comparing models against a simple benchmark. Ri
 
 The dashed lines show [human oversight and generative AI assistance](AI_ASSISTED_DEVELOPMENT.md) across reconstruction, modeling, simulation and structural validation. [Ridge regression](EXPERIMENT_LOG.md) remains an independent experiment. The dashed arrow identifies the separate web prototype. Its connection to the audited Python engine has not been verified.
 
+## Dashboard Architecture
+
+The [public calculator](https://swfl-calculadora-escenarios-dayron.cloudygate16.chatgpt.site/) identifies itself as an interactive prototype with illustrative values. Its control panel explicitly states that the statistical engine is disconnected. The diagrams distinguish the observed interface from the audited Python implementation.
+
+### 1. Dashboard Functional Architecture
+
+![Public controls and illustrative comparisons above the separate Python engine and its 14 outputs.](docs/diagrams/01-functional-architecture.svg)
+
+[Open SVG](docs/diagrams/01-functional-architecture.svg) · [Editable Mermaid source](docs/diagrams/01-functional-architecture.mmd)
+
+**Observed in the browser.** The city menu offers nine cities and an all-cities option. The inspection covered Cape Coral and Fort Myers, all three horizons, all seven sliders, the trend selector, analysis and reset. In Fort Myers at four months, changing inventory from 1,130 to 1,200 changed the displayed trend difference from zero to +6.1%. Reset restored the original inventory and zero difference. This checks visual behavior only.
+
+**Integration pending verification.** Both views count 14 indicators, but their definitions differ. The dashboard includes days to pending and the pending-to-sold ratio. The [Python indicator list](swfl_simulador_etapa6.py) includes inventory over 60 days and the average sale-to-original-list ratio instead. Indicator alignment, date handling and end-to-end numerical agreement remain unverified.
+
+### 2. Scenario Calculation and Data Flow
+
+![The Python model applies first-month edits and repeats consistency checks, supply calculation and result recording at each subsequent month.](docs/diagrams/02-scenario-flow.svg)
+
+[Open SVG](docs/diagrams/02-scenario-flow.svg) · [Editable Mermaid source](docs/diagrams/02-scenario-flow.mmd)
+
+The [conservative engine](swfl_motor_escenarios_conservador_etapa7.py) estimates conditional shifts. The [simulator](swfl_simulador_etapa6.py) preserves the requested edits, checks bounds and calculates supply using inventory and up to three months of sales. Each later month retains 70% of the prior realized shift in transformed space. The [structural audit](VALIDATION.md) covers these Python paths.
+
+### 3. Dashboard UI Layout
+
+![Desktop overview with two groups of seven comparisons, four KPI cards and a monthly chart on the left, and the scenario controls on the right.](docs/diagrams/03-ui-layout.svg)
+
+[Open SVG](docs/diagrams/03-ui-layout.svg) · [Editable Mermaid source](docs/diagrams/03-ui-layout.mmd)
+
+The diagram translates the desktop layout into English. The original Spanish screenshot below shows the **Overview** tab for Cape Coral with a six-month horizon. The dashed reference line and solid estimate both use illustrative values.
+
+[![SWFL MarketLab overview for Cape Coral with six months selected and the sale price trend visible.](docs/diagrams/dashboard.jpg)](docs/diagrams/dashboard.jpg)
+
+The Mermaid files describe the components and connections. The portfolio SVGs use manually positioned text and connectors for consistent rendering.
+
+## Project Management
+
+[Management index and evidence register](docs/project-management/README.md) · [Product backlog](docs/project-management/02_PRODUCT_BACKLOG.md) · [Acceptance criteria](docs/project-management/09_ACCEPTANCE_CRITERIA.md)
+
+The eleven records distinguish verified events from retrospective analysis. The analyst sets priorities and approves increments. The next technical step is to reconcile the dashboard and Python indicator definitions before checking numerical agreement.
+
+| Scope | History | Milestones |
+| --- | --- | --- |
+| [Work breakdown](docs/project-management/03_WORK_BREAKDOWN_STRUCTURE.md) | [Project timeline](docs/project-management/04_PROJECT_TIMELINE.md) | [Gantt chart](docs/project-management/05_GANTT_CHART.md) |
+| [![Work breakdown](docs/project-management/diagrams/work-breakdown-structure.svg)](docs/project-management/diagrams/work-breakdown-structure.svg) | [![Verified events](docs/project-management/diagrams/project-timeline.svg)](docs/project-management/diagrams/project-timeline.svg) | [![Milestone chart](docs/project-management/diagrams/gantt-chart.svg)](docs/project-management/diagrams/gantt-chart.svg) |
+| [Mermaid source](docs/project-management/diagrams/work-breakdown-structure.mmd) | [Mermaid source](docs/project-management/diagrams/project-timeline.mmd) | [Mermaid source](docs/project-management/diagrams/gantt-chart.mmd) |
+
 ## Research journey
 
 | Discipline | Question and method | Evidence and decision |

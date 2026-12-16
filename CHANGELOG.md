@@ -2,6 +2,13 @@
 
 This record follows the supplied stage labels. No release dates or version tags are inferred. Independent documentation for Stages 1–6 was unavailable. The simulator filename identifies a dependency without establishing a development history.
 
+## Project management and dashboard architecture
+
+- Added eleven [management records](docs/project-management/README.md), the evidence register and three management diagrams in SVG and Mermaid.
+- Documented the [dashboard architecture](README.md#dashboard-architecture) with three diagrams, editable sources and a screenshot of the illustrative interface.
+- Closed documentation review and release screening in the [backlog](docs/project-management/02_PRODUCT_BACKLOG.md). Indicator alignment and engine integration verification remain open.
+- Preserved the Python calculations and the hosted application.
+
 ## Expanded case study — Mathematics and AI
 
 - Added the [reconstruction analysis](DATA_RECONSTRUCTION.md), [mathematical derivation](MATHEMATICAL_MODEL.md), [experiment log](EXPERIMENT_LOG.md) and [human–AI decision record](AI_ASSISTED_DEVELOPMENT.md).

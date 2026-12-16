@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 533" width="1080" height="533" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Scenario Calculation and Data Flow</title>
+<desc id="desc">Month one applies user edits. Later months retain 70% of the realized transformed shift. Each month is checked before results are recorded.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#425B71"/></marker></defs>
+<text x="24" y="37" font-size="22" font-weight="700" text-anchor="start" fill="#102F49" >SWFL Scenario Lab</text>
+<text x="252" y="37" font-size="19" font-weight="400" text-anchor="start" fill="#48647D" >Scenario Calculation and Data Flow</text>
+<text x="1056" y="36" font-size="13" font-weight="700" text-anchor="end" fill="#48647D" letter-spacing="1.3">02  /  PYTHON ENGINE</text>
+<text x="24" y="77" font-size="13" font-weight="700" text-anchor="start" fill="#48647D" letter-spacing="1.2">INITIAL MONTH</text>
+<g id="reference"><rect x="24" y="93" width="316" height="100" fill="#F3F7FA" stroke="#7190A7"/>
+<text x="182" y="126" font-size="16" font-weight="700" text-anchor="middle" fill="#102F49" >01 · Reference data</text>
+<text x="182" y="148" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >City baseline by month</text>
+<text x="182" y="170" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >Recent sales history</text>
+</g>
+<g id="edit"><rect x="382" y="93" width="316" height="100" fill="#F3F7FA" stroke="#7190A7"/>
+<text x="540" y="126" font-size="16" font-weight="700" text-anchor="middle" fill="#102F49" >02 · User edits</text>
+<text x="540" y="148" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >Percentage or absolute values</text>
+<text x="540" y="170" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >Round adjusted home counts</text>
+</g>
+<g id="infer"><rect x="740" y="93" width="316" height="100" fill="#F3F7FA" stroke="#7190A7"/>
+<text x="898" y="126" font-size="16" font-weight="700" text-anchor="middle" fill="#102F49" >03 · Multivariate response</text>
+<text x="898" y="148" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >Solve for conditional shifts</text>
+<text x="898" y="170" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >Weight, cap and restore edits</text>
+</g>
+<path d="M340 143H378" fill="none" stroke="#425B71" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M698 143H736" fill="none" stroke="#425B71" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M898 193V245" fill="none" stroke="#425B71" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="24" y="234" font-size="13" font-weight="700" text-anchor="start" fill="#48647D" letter-spacing="1.2">EACH SCENARIO MONTH</text>
+<g id="result"><rect x="24" y="249" width="316" height="102" fill="#E8F6F2" stroke="#338375"/>
+<text x="182" y="283" font-size="16" font-weight="700" text-anchor="middle" fill="#0B5248" >06 · Record results</text>
+<text x="182" y="305" font-size="15" font-weight="400" text-anchor="middle" fill="#0B5248" >Baseline and scenario values</text>
+<text x="182" y="327" font-size="15" font-weight="400" text-anchor="middle" fill="#0B5248" >14 indicators for each month</text>
+</g>
+<g id="supply"><rect x="382" y="249" width="316" height="102" fill="#F3F7FA" stroke="#7190A7"/>
+<text x="540" y="283" font-size="16" font-weight="700" text-anchor="middle" fill="#102F49" >05 · Recalculate supply</text>
+<text x="540" y="305" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >Inventory and trailing sales</text>
+<text x="540" y="327" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >Require positive sales volume</text>
+</g>
+<g id="checks"><rect x="740" y="249" width="316" height="102" fill="#F3F7FA" stroke="#7190A7"/>
+<text x="898" y="283" font-size="16" font-weight="700" text-anchor="middle" fill="#102F49" >04 · Consistency checks</text>
+<text x="898" y="305" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >Convert shifts to levels</text>
+<text x="898" y="327" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >Bound shares and round counts</text>
+</g>
+<path d="M740 300H702" fill="none" stroke="#425B71" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M382 300H344" fill="none" stroke="#425B71" stroke-width="1.7" marker-end="url(#arrow)"/>
+<g id="nextMonth"><rect x="382" y="390" width="316" height="84" fill="#E9EFF7" stroke="#7891AA"/>
+<text x="540" y="415" font-size="16" font-weight="700" text-anchor="middle" fill="#143550" >Next month · Within horizon</text>
+<text x="540" y="437" font-size="15" font-weight="400" text-anchor="middle" fill="#143550" >Retain 70% of the realized shift</text>
+<text x="540" y="459" font-size="15" font-weight="400" text-anchor="middle" fill="#143550" >in transformed space</text>
+</g>
+<path d="M182 351V432H378" fill="none" stroke="#425B71" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M698 432H898V355" fill="none" stroke="#425B71" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="540" y="509" font-size="15" font-weight="400" text-anchor="middle" fill="#48647D" >The Python engine returns monthly records. The public prototype updates illustrative values independently.</text>
+</svg>

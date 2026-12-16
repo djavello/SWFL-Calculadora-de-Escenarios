@@ -1,0 +1,34 @@
+---
+config:
+  theme: base
+  themeCSS: ".nodeLabel { font-family: Arial, sans-serif; color: #17344c; }"
+  themeVariables:
+    fontFamily: "Arial, sans-serif"
+    fontSize: "16px"
+    lineColor: "#425B71"
+  block:
+    padding: 42
+---
+block-beta
+  columns 3
+  %% Dashboard UI Layout
+  %% The Overview screen places comparison bars, four KPI cards and the monthly chart on the left. Scenario controls occupy the right column.
+  nav["SWFL MarketLab         ·         Overview         /         Interpretation         /         14 indicators         /         Relationships         ·         Illustrative values"]:3
+  city["Market scenario     ·     Cape Coral     ·     Six months after the change"]:2
+  settings["Scenario settings<br/>City · Horizon<br/>Timing preset · Change date"]
+  bars["14 indicator comparisons<br/>Two columns of seven · Reference → scenario · Percentage change<br/>Zero-centered bars · Decreases to the left, increases to the right"]:2
+  inputs["Seven numeric fields and sliders<br/>Sale price<br/>Homes sold<br/>New listings<br/>Available inventory<br/>Pending sales<br/>Days on market<br/>New listing price"]
+  kpis["Four KPI cards<br/>Sale price      ·      Homes sold      ·      Inventory      ·      Months of supply"]:2
+  actions["Analyze scenario   ·   Reset"]
+  chart["Monthly trend    ·    Indicator selector<br/>Dashed reference line · Solid estimate · Shaded difference<br/>Change date marker · Estimated difference · Horizon"]:2
+  notice["Statistical engine disconnected"]
+  classDef blue fill:#E9EFF7,stroke:#7891AA,color:#143550
+  classDef plain fill:#F8FAFC,stroke:#758492,color:#384D60
+  classDef core fill:#F3F7FA,stroke:#7190A7,color:#102F49
+  classDef verified fill:#E8F6F2,stroke:#338375,color:#0B5248
+  classDef pending fill:#FFF8E9,stroke:#B88737,color:#714B11,stroke-dasharray:5 3
+  class nav,settings,actions blue
+  class city plain
+  class bars,inputs,chart core
+  class kpis verified
+  class notice pending
