@@ -1,0 +1,38 @@
+---
+config:
+  theme: base
+  themeCSS: ".nodeLabel { font-family: Arial, sans-serif; color: #17344c; }"
+  themeVariables:
+    fontFamily: "Arial, sans-serif"
+    fontSize: "16px"
+    lineColor: "#425B71"
+  block:
+    padding: 42
+---
+block-beta
+  columns 3
+  source["01   Data Source<br/>Redfin · 9 cities · 14 indicators<br/>Rolling three-month windows"]
+  recon["02   Statistical Data Reconstruction<br/>Constrained flow inversion<br/>Regularized monthly estimates"]
+  ridge["Machine Learning Experiment<br/>Ridge regression<br/>13 targets × 6 horizons"]
+  sim["04   Dynamic Scenario Simulation<br/>7 controls · 4, 5 or 6 months<br/>Baseline and adjusted paths"]
+  model["03   Multivariate Mathematical Modeling<br/>Regularized covariance<br/>Weighted conditional responses"]
+  human["Human Oversight<br/>Across research and development<br/>Assumptions and acceptance criteria"]
+  audit["05   Model Validation<br/>4,185 paths · 20,925 monthly rows<br/>Structural consistency checks"]
+  web["06   Interactive Web Application<br/>Separate web prototype<br/>Scenario exploration"]
+  ai["Generative AI<br/>Across research and development<br/>Exploration, drafting and review"]
+  source --> recon
+  recon --> model
+  recon --> ridge
+  model --> sim
+  sim --> audit
+  audit -.-> web
+  classDef core fill:#F3F7FA,stroke:#7190A7,color:#102F49,stroke-width:1px
+  classDef research fill:#E9EFF7,stroke:#7891AA,color:#143550
+  classDef experiment fill:#FFF8E9,stroke:#B88737,color:#714B11,stroke-dasharray:5 3
+  classDef separate fill:#F8FAFC,stroke:#758492,color:#384D60,stroke-dasharray:5 3
+  classDef verified fill:#E8F6F2,stroke:#338375,color:#0B5248
+  class source,recon,model,sim core
+  class human,ai research
+  class ridge experiment
+  class web separate
+  class audit verified

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-22 -250 1073 460" width="1073" height="460" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">SWFL Scenario Lab — Scientific architecture</title>
+<desc id="desc">Read the numbered stages in order. Ridge branches from monthly reconstruction. The dashed arrow indicates a separate web prototype. Human oversight and generative AI support research across stages.</desc>
+<rect x="-22" y="-250" width="1073" height="460" fill="white"/>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#425B71"/></marker></defs>
+<text x="0" y="-211" font-size="23" font-weight="700" fill="#102F49">SWFL Scenario Lab</text>
+<text x="714" y="-211" font-size="14" font-weight="700" letter-spacing="1.3" fill="#48647D">RESEARCH CONTEXT</text>
+<text x="235" y="-211" font-size="18" fill="#48647D">Scientific architecture</text>
+<path d="M315.016,-138L318.516,-138C322.016,-138,329.016,-138,335.349,-138C341.682,-138,347.349,-138,350.182,-138L353.016,-138" fill="none" stroke="#425B71" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M514.523,-90L514.523,-86.5C514.523,-83,514.523,-76,514.523,-69.667C514.523,-63.333,514.523,-57.667,514.523,-54.833L514.523,-52" fill="none" stroke="#425B71" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M672.031,-138L675.531,-138C679.031,-138,686.031,-138,692.365,-138C698.698,-138,704.365,-138,707.198,-138L710.031,-138" fill="none" stroke="#425B71" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M357.016,0L353.516,0C350.016,0,343.016,0,336.682,0C330.349,0,324.682,0,321.849,0L319.016,0" fill="none" stroke="#425B71" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M157.508,48L157.508,51.5C157.508,55,157.508,62,157.508,68.333C157.508,74.667,157.508,80.333,157.508,83.167L157.508,86" fill="none" stroke="#425B71" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M315.016,138L318.516,138C322.016,138,329.016,138,335.349,138C341.682,138,347.349,138,350.182,138L353.016,138" fill="none" stroke="#425B71" stroke-width="1.7" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+<g transform="translate(157.5078125, -138)" id="source" text-anchor="middle" fill="#102F49">
+<rect height="96" width="315.015625" y="-48" x="-157.5078125" ry="0" rx="0" fill="#F3F7FA" stroke="#7190A7"/>
+<text y="-18" font-size="16" font-weight="700">01 · Data Source</text>
+<text y="7" font-size="15">Redfin · 9 cities · 14 indicators</text><text y="28" font-size="15">Rolling three-month windows</text></g>
+<g transform="translate(514.5234375, -138)" id="recon" text-anchor="middle" fill="#102F49">
+<rect height="96" width="315.015625" y="-48" x="-157.5078125" ry="0" rx="0" fill="#F3F7FA" stroke="#7190A7"/>
+<text y="-18" font-size="15" font-weight="700">02 · Statistical Data Reconstruction</text>
+<text y="7" font-size="15">Constrained flow inversion</text><text y="28" font-size="15">Regularized monthly estimates</text></g>
+<g transform="translate(871.5390625, -138)" id="ridge" text-anchor="middle" fill="#714B11">
+<rect height="96" width="315.015625" y="-48" x="-157.5078125" ry="0" rx="0" fill="#FFF8E9" stroke="#B88737" stroke-dasharray="5 3"/>
+<text y="-18" font-size="16" font-weight="700">Machine Learning Experiment</text>
+<text y="7" font-size="15">Ridge regression</text><text y="28" font-size="15">13 targets × 6 horizons</text></g>
+<g transform="translate(157.5078125, 0)" id="sim" text-anchor="middle" fill="#102F49">
+<rect height="96" width="315.015625" y="-48" x="-157.5078125" ry="0" rx="0" fill="#F3F7FA" stroke="#7190A7"/>
+<text y="-18" font-size="15" font-weight="700">04 · Dynamic Scenario Simulation</text>
+<text y="7" font-size="15">7 controls · 4, 5 or 6 months</text><text y="28" font-size="15">Baseline and adjusted paths</text></g>
+<g transform="translate(514.5234375, 0)" id="model" text-anchor="middle" fill="#102F49">
+<rect height="96" width="315.015625" y="-48" x="-157.5078125" ry="0" rx="0" fill="#F3F7FA" stroke="#7190A7"/>
+<text y="-18" font-size="14" font-weight="700">03 · Multivariate Mathematical Modeling</text>
+<text y="7" font-size="15">Regularized covariance</text><text y="28" font-size="15">Weighted conditional responses</text></g>
+<g transform="translate(871.5390625, 0)" id="human" text-anchor="middle" fill="#143550">
+<rect height="96" width="315.015625" y="-48" x="-157.5078125" ry="0" rx="0" fill="#E9EFF7" stroke="#7891AA"/>
+<text y="-18" font-size="16" font-weight="700">Human Oversight</text>
+<text y="7" font-size="15">Across research and development</text><text y="28" font-size="15">Assumptions and acceptance criteria</text></g>
+<g transform="translate(157.5078125, 138)" id="audit" text-anchor="middle" fill="#0B5248">
+<rect height="96" width="315.015625" y="-48" x="-157.5078125" ry="0" rx="0" fill="#E8F6F2" stroke="#338375"/>
+<text y="-18" font-size="16" font-weight="700">05 · Model Validation</text>
+<text y="7" font-size="15">4,185 paths · 20,925 monthly rows</text><text y="28" font-size="15">Structural consistency checks</text></g>
+<g transform="translate(514.5234375, 138)" id="web" text-anchor="middle" fill="#384D60">
+<rect height="96" width="315.015625" y="-48" x="-157.5078125" ry="0" rx="0" fill="#F8FAFC" stroke="#758492" stroke-dasharray="5 3"/>
+<text y="-18" font-size="15" font-weight="700">06 · Interactive Web Application</text>
+<text y="7" font-size="15">Separate web prototype</text><text y="28" font-size="15">Scenario exploration</text></g>
+<g transform="translate(871.5390625, 138)" id="ai" text-anchor="middle" fill="#143550">
+<rect height="96" width="315.015625" y="-48" x="-157.5078125" ry="0" rx="0" fill="#E9EFF7" stroke="#7891AA"/>
+<text y="-18" font-size="16" font-weight="700">Generative AI</text>
+<text y="7" font-size="15">Across research and development</text><text y="28" font-size="15">Exploration, drafting and review</text></g>
+</svg>

@@ -4,6 +4,14 @@
 
 The most useful result came from comparing models against a simple benchmark. Ridge regression improved on the first forecast for 8 of 14 indicators, yet beat repeating the last month for only 6. The calculator therefore asks what would change **given a user’s assumptions**. The baseline is hypothetical.
 
+## Scientific architecture
+
+![Six stages from rolling Redfin data to a separate web prototype. Ridge branches from reconstruction. Human oversight and generative AI support research across stages.](docs/architecture/scenario-lab.svg)
+
+[Portfolio SVG](docs/architecture/scenario-lab.svg) · [Editable Mermaid source](docs/architecture/scenario-lab.mmd)
+
+The numbered stages trace the research workflow. The dashed arrow marks a separate [interactive prototype](https://swfl-calculadora-escenarios-dayron.cloudygate16.chatgpt.site/). Its connection to the audited Python engine has not been verified. [Ridge regression](EXPERIMENT_LOG.md) was evaluated independently. [Human oversight and generative AI](AI_ASSISTED_DEVELOPMENT.md) span the research process.
+
 ## Research journey
 
 | Discipline | Question and method | Evidence and decision |
