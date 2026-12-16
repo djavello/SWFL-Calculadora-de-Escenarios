@@ -8,9 +8,9 @@ The most useful result came from comparing models against a simple benchmark. Ri
 
 ![Six stages from rolling Redfin data to a separate web prototype. Ridge branches from reconstruction. Human oversight and generative AI support research across stages.](docs/architecture/scenario-lab.svg)
 
-[Portfolio SVG](docs/architecture/scenario-lab.svg) · [Editable Mermaid source](docs/architecture/scenario-lab.mmd)
+**[Open the public SWFL scenario calculator](https://swfl-calculadora-escenarios-dayron.cloudygate16.chatgpt.site/)** · [Portfolio SVG](docs/architecture/scenario-lab.svg) · [Editable Mermaid source](docs/architecture/scenario-lab.mmd)
 
-The numbered stages trace the research workflow. The dashed arrow marks a separate [interactive prototype](https://swfl-calculadora-escenarios-dayron.cloudygate16.chatgpt.site/). Its connection to the audited Python engine has not been verified. [Ridge regression](EXPERIMENT_LOG.md) was evaluated independently. [Human oversight and generative AI](AI_ASSISTED_DEVELOPMENT.md) span the research process.
+The dashed lines show [human oversight and generative AI assistance](AI_ASSISTED_DEVELOPMENT.md) across reconstruction, modeling, simulation and structural validation. [Ridge regression](EXPERIMENT_LOG.md) remains an independent experiment. The dashed arrow identifies the separate web prototype. Its connection to the audited Python engine has not been verified.
 
 ## Research journey
 
