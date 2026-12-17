@@ -2,6 +2,10 @@
 
 This record follows the supplied stage labels. No release dates or version tags are inferred. Independent documentation for Stages 1–6 was unavailable. The simulator filename identifies a dependency without establishing a development history.
 
+## 2026-12-17 UTC · [PB04 authenticated synthetic run](docs/integration/sites-render.md)
+
+- Verified all 243 Worker-to-Render cases and both omission controls after rotating the pilot secret. Published timings only. The public calculator remained on v14.
+
 ## 2026-12-17 UTC · [PB04 private Worker tests](docs/integration/sites-render.md)
 
 - Confirmed HTTPS reachability and three expected Render denials, including a cold wake. The authenticated path stopped safely without a configured secret. Public v14 remains unchanged.

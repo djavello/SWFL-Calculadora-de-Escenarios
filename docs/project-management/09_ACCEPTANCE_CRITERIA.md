@@ -13,7 +13,7 @@ AC01–04 and AC13 summarize recorded checks. AC05–12 are proposed review crit
 | AC03 | Run the Stage 8 audit with assertions enabled. Require 4,185 paths, 20,925 rows, 12,852 first-month checks, zero unchanged-baseline difference and no unexpected supply directions. | Passed · E05. Structural acceptance only. |
 | AC04 | Inspect the seven sliders, horizon options, a city change, a displayed comparison and reset. | Observed · E08. Illustrative behavior only. |
 | AC05 | Map all 14 displayed and modeled fields by unit, definition, date and rounding. Resolve or label each unmatched metric. | Mapped locally · PB03, E10 |
-| AC06 | Trace a reproducible input to the engine version, reference input, output record and displayed result. Record any missing link. | Pending verification · PB04. A gap report closes the investigation only. |
+| AC06 | Trace a reproducible input to the engine version, reference input, output record and displayed result. Record any missing link. | Passed for the synthetic API trace · PB04, E14. Browser display and numerical parity pending. |
 | AC07 | After AC06 passes, compare unedited and edited results across nine cities and three horizons. Require agreement at the approved display precision for every mapped field and flag missing results. | Pending · PB05 |
 | AC08 | Check three dashboard diagrams, their editable sources, the screenshot and the distinction between visual and model evidence. Require analyst approval. | Reviewed for publication · PB02 |
 | AC09 | Review eleven management documents, three Mermaid sources and three SVGs. Check links, UTC conversions and evidence gaps. Require analyst approval. | Approved structure and diagrams · PB01 |
