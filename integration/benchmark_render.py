@@ -39,7 +39,7 @@ def memory():
     return [round(n / 1e6, 2) for n in (info.rss, info.peak)]
 
 
-def fixture():
+def fixture(destination="synthetic.xlsx"):
     from openpyxl import Workbook
     from swfl_simulador_etapa6 import DISPLAY
 
@@ -54,7 +54,7 @@ def fixture():
             row[1:5] = map(round, row[1:5])
             row[6] = row[3] / row[1]
             sheet.append([f"Test{c}, FL", f"{2024+i//12}-{i%12+1:02}", *row])
-    book.save("synthetic.xlsx")
+    book.save(destination)
 
 
 def engine_only():

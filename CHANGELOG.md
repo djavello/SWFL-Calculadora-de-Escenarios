@@ -2,6 +2,12 @@
 
 This record follows the supplied stage labels. No release dates or version tags are inferred. Independent documentation for Stages 1–6 was unavailable. The simulator filename identifies a dependency without establishing a development history.
 
+## 2026-12-17 UTC · [PB17 single-worker pilot](docs/integration/render-pilot.md)
+
+- Added a FastAPI service that generates a temporary synthetic workbook and returns only simulation dimensions. The service requires a runtime secret for simulations.
+- Added a single-worker launcher and checks for startup, memory, HTTP latency and unauthorized requests. All 729 simulations in the three recorded local runs passed.
+- Published the pilot source and instructions only. Render deployment and remote measurements remain pending. Sites v14 is unchanged.
+
 ## 2026-12-17 UTC · [PB17 synthetic tests](docs/integration/render-free.md)
 
 - Recorded the Sites build gate, Windows engine and HTTP measurements, Render Free constraints and privacy requirements. No remote service was provisioned.

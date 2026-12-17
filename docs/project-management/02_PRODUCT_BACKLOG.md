@@ -8,7 +8,7 @@ This is the working queue for the analyst. The proposed order puts privacy remed
 
 | Order / ID | Outcome and next action | Status | Dependency | Acceptance · evidence |
 | --- | --- | --- | --- | --- |
-| 1 · PB17 | Evaluate a private Python service with synthetic inputs and resource measurements. | [Local tests complete](../integration/render-free.md). Remote pilot pending authorization | PB15 and PB18 | AC17 · E12 |
+| 1 · PB17 | Evaluate a private Python service with synthetic inputs and resource measurements. | [Pilot source published and tested locally](../integration/render-pilot.md). Await deployment approval before measuring Render wake time, memory, latency and access controls | PB15 and PB18 | AC17 · E12 |
 | 2 · PB04 | Trace one request from controls to results. Identify the actual calculation path and any missing connection. | Pending verification | PB03, PB16 and PB17 | AC06 · R02 |
 | 3 · PB05 | Compare reference and edited paths with the approved engine across cities and horizons. Record exceptions. | Pending | PB04 and a demonstrated calculation path | AC07 · R02 |
 | 4 · PB06 | Recover the authorized CSV and export procedure, or document which lineage steps remain unknown. | Pending evidence | Source availability | AC11 · E01–E02 |
