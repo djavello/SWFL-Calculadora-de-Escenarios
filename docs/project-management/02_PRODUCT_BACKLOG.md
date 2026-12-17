@@ -8,7 +8,7 @@ This is the working queue for the analyst. The proposed order puts privacy remed
 
 | Order / ID | Outcome and next action | Status | Dependency | Acceptance · evidence |
 | --- | --- | --- | --- | --- |
-| 1 · PB04 | Trace one request from controls to results. Identify the actual calculation path and any missing connection. | Pending verification | PB03, PB16 and PB17 | AC06 · R02 |
+| 1 · PB04 | Trace one request from controls to results. Identify the actual calculation path and any missing connection. | [HTTPS rejection and wake verified](../integration/sites-render.md). Server-only credential provisioning and authenticated trace pending | PB03, PB16 and PB17 | AC06 · R02 · E14 |
 | 2 · PB05 | Compare reference and edited paths with the approved engine across cities and horizons. Record exceptions. | Pending | PB04 and a demonstrated calculation path | AC07 · R02 |
 | 3 · PB06 | Recover the authorized CSV and export procedure, or document which lineage steps remain unknown. | Pending evidence | Source availability | AC11 · E01–E02 |
 | 4 · PB07 | Seek dated early-stage records and review notes. Update chronology only where supported. | Pending evidence | Source availability | AC12 · E06 |

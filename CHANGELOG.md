@@ -2,6 +2,10 @@
 
 This record follows the supplied stage labels. No release dates or version tags are inferred. Independent documentation for Stages 1–6 was unavailable. The simulator filename identifies a dependency without establishing a development history.
 
+## 2026-12-17 UTC · [PB04 private Worker tests](docs/integration/sites-render.md)
+
+- Confirmed HTTPS reachability and three expected Render denials, including a cold wake. The authenticated path stopped safely without a configured secret. Public v14 remains unchanged.
+
 ## 2026-12-17 UTC · [Render Free pilot results](docs/integration/render-results.md)
 
 - Deployed eae45ac separately from Sites v14. Verified 729 authorized synthetic simulations, 18 rejection checks and a 22.547-second wake after inactivity. Recorded process memory in a separate instrumented run.
