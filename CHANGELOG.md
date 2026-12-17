@@ -2,6 +2,10 @@
 
 This record follows the supplied stage labels. No release dates or version tags are inferred. Independent documentation for Stages 1–6 was unavailable. The simulator filename identifies a dependency without establishing a development history.
 
+## 2026-12-17 UTC · [PB17 synthetic tests](docs/integration/render-free.md)
+
+- Recorded the Sites build gate, Windows engine and HTTP measurements, Render Free constraints and privacy requirements. No remote service was provisioned.
+
 ## 2026-12-17 UTC · [Sites v14 and local service](docs/integration/local-service.md)
 
 - Removed the unused static dataset and verified anonymous cache responses and dashboard interactions at the existing URL.
