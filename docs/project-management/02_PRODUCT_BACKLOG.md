@@ -8,11 +8,10 @@ This is the working queue for the analyst. The proposed order puts privacy remed
 
 | Order / ID | Outcome and next action | Status | Dependency | Acceptance · evidence |
 | --- | --- | --- | --- | --- |
-| 1 · PB05 | Compare reference and edited paths with the approved engine across cities and horizons. Record exceptions. | Pending | PB04 and a demonstrated calculation path | AC07 · R02 |
-| 2 · PB06 | Recover the authorized CSV and export procedure, or document which lineage steps remain unknown. | Pending evidence | Source availability | AC11 · E01–E02 |
-| 3 · PB07 | Seek dated early-stage records and review notes. Update chronology only where supported. | Pending evidence | Source availability | AC12 · E06 |
+| 1 · PB06 | Recover the authorized CSV and export procedure, or document which lineage steps remain unknown. | Pending evidence | Source availability | AC11 · E01–E02 |
+| 2 · PB07 | Seek dated early-stage records and review notes. Update chronology only where supported. | Pending evidence | Source availability | AC12 · E06 |
 
-PB04 establishes synthetic transport and execution only. PB05 requires a separately approved numerical comparison path. No public changes or private data transfer are implied.
+PB04 verified synthetic transport. PB05 verified synthetic numerical agreement at display precision. Public UI parity and real-data use remain outside this scope.
 
 ## Completed evidence baseline
 
@@ -20,6 +19,7 @@ PB04 establishes synthetic transport and execution only. PB05 requires a separat
 | --- | --- | --- |
 | PB16 | Removed the static dataset in v14 and checked cached and fresh responses | AC16 · E11 |
 | PB04 | [Verified the private Worker and Python pilot](../integration/sites-render.md) across 243 authorized synthetic cases and two denial controls | AC06 · E14 |
+| PB05 | [Compared 34,020 synthetic values](../integration/pb05-parity.md). Six one-ULP differences, zero display-precision mismatches | AC07 · E15 |
 | PB17 | [Tested the synthetic Render Free service](../integration/render-results.md) with authenticated requests, rejection checks, a cold wake and memory sampling | AC17 · E12, E13 |
 | PB18 | Prepared and tested the local Stage 8 HTTP adapter | AC18 · E11 |
 | PB01 | Approved management structure, eleven records and three diagrams | AC09 · E09 |

@@ -2,6 +2,11 @@
 
 This record follows the supplied stage labels. No release dates or version tags are inferred. Independent documentation for Stages 1–6 was unavailable. The simulator filename identifies a dependency without establishing a development history.
 
+## 2026-12-17 UTC · [PB05 synthetic numerical comparison](docs/integration/pb05-parity.md)
+
+- Compared 34,020 values per pass across 243 cases through the private Worker. Six modified prices differed by one ULP. All fields agreed at mapped display precision.
+- Removed the temporary validation route and restored summary responses. Public Sites v14 remained unchanged.
+
 ## 2026-12-17 UTC · [PB04 authenticated synthetic run](docs/integration/sites-render.md)
 
 - Verified all 243 Worker-to-Render cases and both omission controls after rotating the pilot secret. Published timings only. The public calculator remained on v14.
