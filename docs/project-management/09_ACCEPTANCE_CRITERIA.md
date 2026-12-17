@@ -24,7 +24,7 @@ AC01–04 and AC13 summarize recorded checks. AC05–12 are proposed review crit
 | AC14 | Restore the v13 ZIP and compare every file against its Git blob. | Passed · PB14 |
 | AC15 | Identify the deployed runtime and free alternatives with constraints. | Reviewed · PB15 |
 | AC16 | Confirm removal of exposed static records and verify the public asset allowlist. | Passed · PB16, E11 |
-| AC17 | Measure private service startup, memory and request latency with synthetic inputs. | Passed locally · PB17, E12. Hosted tests pending |
+| AC17 | Measure private service startup, memory and request latency with synthetic inputs. | Passed locally and on Render Free with synthetic inputs · PB17, E12–E13 |
 | AC18 | Compare all monthly fields over local HTTP against direct Stage 8 simulation. | Passed · PB18, E11 |
 
 ## Definition of done for future work

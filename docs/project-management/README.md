@@ -34,6 +34,7 @@ The analyst approved the preliminary evidence inventory. This expanded register 
 | E08 | Public v13, Overview control panel · [dashboard screenshot](../diagrams/dashboard.jpg) and 01-functional-architecture, 02-scenario-flow, 03-ui-layout Mermaid/SVG pairs | Observed illustrative behavior. See [Dashboard Architecture](../../README.md#dashboard-architecture). |
 | E09 | Approved preliminary inventory at docs/project-management/README.md, expanded here · [scientific architecture](../architecture/scenario-lab.svg), G03–G04 | Documentation scope and review baseline |
 | E10 | [Stage 9.2 integration record](../integration/stage-9-2.md) · 2026-12-16 UTC | v13 backup verification, field contract, local checks and hosting assessment |
+| E13 | [Render pilot results](../integration/render-results.md) · 2026-12-17 UTC · eae45ac | Synthetic HTTPS tests and Linux process measurements only |
 | E12 | [Synthetic service benchmark](../integration/render-free.md) and [Sites probe](../integration/sites-python-probe.md) · 2026-12-17 UTC | PB17 local resource measurements and deployment constraints |
 | E11 | [Sites v14 and local HTTP checks](../integration/local-service.md) · 2026-12-17 UTC | PB16 removal and PB18 local parity. No live Python integration. |
 | G01–G04 | [Four Git commits](11_VERSION_HISTORY.md) · 22 tracked files at the historical baseline | Repository events only |

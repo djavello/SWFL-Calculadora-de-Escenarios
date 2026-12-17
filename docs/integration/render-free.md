@@ -1,6 +1,8 @@
 # PB17 | Render Free feasibility | 2026-12-17 UTC
 
-**Decision.** Local measurements support a synthetic pilot with one worker. Remote CPU performance, platform memory accounting, authentication and cold starts remain unverified. No account, deployment, production change or data transfer was made. See the [Sites build experiment](sites-python-probe.md).
+**Follow-up.** See the [remote measurements](render-results.md) for the subsequent approved pilot.
+
+**Pre-deployment decision.** Local measurements support a synthetic pilot with one worker. Remote CPU performance, platform memory accounting, authentication and cold starts remain unverified. No account, deployment, production change or data transfer was made. See the [Sites build experiment](sites-python-probe.md).
 
 ## Reproduce on Windows x64
 

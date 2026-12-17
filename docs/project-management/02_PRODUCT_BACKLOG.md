@@ -8,11 +8,10 @@ This is the working queue for the analyst. The proposed order puts privacy remed
 
 | Order / ID | Outcome and next action | Status | Dependency | Acceptance · evidence |
 | --- | --- | --- | --- | --- |
-| 1 · PB17 | Evaluate a private Python service with synthetic inputs and resource measurements. | [Pilot source published and tested locally](../integration/render-pilot.md). Await deployment approval before measuring Render wake time, memory, latency and access controls | PB15 and PB18 | AC17 · E12 |
-| 2 · PB04 | Trace one request from controls to results. Identify the actual calculation path and any missing connection. | Pending verification | PB03, PB16 and PB17 | AC06 · R02 |
-| 3 · PB05 | Compare reference and edited paths with the approved engine across cities and horizons. Record exceptions. | Pending | PB04 and a demonstrated calculation path | AC07 · R02 |
-| 4 · PB06 | Recover the authorized CSV and export procedure, or document which lineage steps remain unknown. | Pending evidence | Source availability | AC11 · E01–E02 |
-| 5 · PB07 | Seek dated early-stage records and review notes. Update chronology only where supported. | Pending evidence | Source availability | AC12 · E06 |
+| 1 · PB04 | Trace one request from controls to results. Identify the actual calculation path and any missing connection. | Pending verification | PB03, PB16 and PB17 | AC06 · R02 |
+| 2 · PB05 | Compare reference and edited paths with the approved engine across cities and horizons. Record exceptions. | Pending | PB04 and a demonstrated calculation path | AC07 · R02 |
+| 3 · PB06 | Recover the authorized CSV and export procedure, or document which lineage steps remain unknown. | Pending evidence | Source availability | AC11 · E01–E02 |
+| 4 · PB07 | Seek dated early-stage records and review notes. Update chronology only where supported. | Pending evidence | Source availability | AC12 · E06 |
 
 If PB04 confirms a missing implementation, return the gap to the analyst for a scope decision. PB05 remains blocked until a working path exists. The proposed verification activities have no implied authorization to change production.
 
@@ -21,6 +20,7 @@ If PB04 confirms a missing implementation, return the gap to the analyst for a s
 | ID | Completed outcome | Evidence |
 | --- | --- | --- |
 | PB16 | Removed the static dataset in v14 and checked cached and fresh responses | AC16 · E11 |
+| PB17 | [Tested the synthetic Render Free service](../integration/render-results.md) with authenticated requests, rejection checks, a cold wake and memory sampling | AC17 · E12, E13 |
 | PB18 | Prepared and tested the local Stage 8 HTTP adapter | AC18 · E11 |
 | PB01 | Approved management structure, eleven records and three diagrams | AC09 · E09 |
 | PB02 | Reviewed dashboard diagrams, editable sources and illustrative screenshot for publication | AC08 · E08 |

@@ -1,6 +1,6 @@
 # PB17 | Synthetic pilot | 2026-12-17 UTC
 
-**Local readiness verified. Remote deployment pending.** No Render account, integration, secret or service was provisioned. Production Sites v14 is outside this test.
+**Local and remote checks complete.** See the [Render Free results](render-results.md) for deployment details and test boundaries. Production Sites v14 is outside this test.
 
 ## Isolation and startup
 
