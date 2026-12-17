@@ -24,7 +24,7 @@ The [public calculator](https://swfl-calculadora-escenarios-dayron.cloudygate16.
 
 **Observed in the browser.** The city menu offers nine cities and an all-cities option. The inspection covered Cape Coral and Fort Myers, all three horizons, all seven sliders, the trend selector, analysis and reset. In Fort Myers at four months, changing inventory from 1,130 to 1,200 changed the displayed trend difference from zero to +6.1%. Reset restored the original inventory and zero difference. This checks visual behavior only.
 
-**Integration pending verification.** Both views count 14 indicators, but their definitions differ. The dashboard includes days to pending and the pending-to-sold ratio. The [Python indicator list](swfl_simulador_etapa6.py) includes inventory over 60 days and the average sale-to-original-list ratio instead. Indicator alignment, date handling and end-to-end numerical agreement remain unverified.
+**Integration pending verification.** Both views count 14 indicators, but their definitions differ. The dashboard includes days to pending and the pending-to-sold ratio. The [Python indicator list](swfl_simulador_etapa6.py) includes inventory over 60 days and the average sale-to-original-list ratio instead. Live indicator alignment, date handling and end-to-end numerical agreement remain unverified.
 
 ### 2. Scenario Calculation and Data Flow
 
@@ -50,7 +50,7 @@ The Mermaid files describe the components and connections. The portfolio SVGs us
 
 [Management index and evidence register](docs/project-management/README.md) · [Product backlog](docs/project-management/02_PRODUCT_BACKLOG.md) · [Acceptance criteria](docs/project-management/09_ACCEPTANCE_CRITERIA.md)
 
-The eleven records distinguish verified events from retrospective analysis. The analyst sets priorities and approves increments. The next technical step is to reconcile the dashboard and Python indicator definitions before checking numerical agreement.
+The eleven records distinguish verified events from retrospective analysis. The analyst sets priorities and approves increments. The [offline indicator contract](docs/integration/stage-9-2.md) maps all 14 fields. [Sites v14 and the local FastAPI tests](docs/integration/local-service.md) document the removal of an unused static dataset and exact local agreement with Stage 8. The live prototype still requires separate integration and parity checks.
 
 | Scope | History | Milestones |
 | --- | --- | --- |

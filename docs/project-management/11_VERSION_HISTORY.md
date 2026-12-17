@@ -32,6 +32,7 @@ The [calculator](https://swfl-calculadora-escenarios-dayron.cloudygate16.chatgpt
 | Site v11 | 2026-11-23 20:13:56 | 2026-11-23 15:13:56 | Succeeded |
 | Site v12 | 2026-11-23 20:24:38 | 2026-11-23 15:24:38 | Succeeded |
 | Site v13 | 2026-11-23 20:32:11 | 2026-11-23 15:32:11 | Succeeded |
+| Site v14 | 2026-12-17 05:57:01 | 2026-12-17 00:57:01 | Succeeded · PB16, E11 |
 
 The project creation and public access policy update are separate [timeline events](04_PROJECT_TIMELINE.md). The public policy record does not create a fourteenth site version.
 
@@ -41,3 +42,7 @@ The project creation and public access policy update are separate [timeline even
 - **Documentation v2** identifies the recovered package in E06. The [manifest](../../SOURCE_MANIFEST.md) records the two recovered script hashes.
 - **Stages 6–8** identify technical work in source filenames. Stages 1–5 lack a verified chronology. No release numbers are assigned to these stages.
 - **Documentation update after G04** includes dashboard architecture and management records. See the [change history](../../CHANGELOG.md) and Git commit titled *Add project management documentation and dashboard architecture.*
+
+## Local checkpoint · 2026-12-16 UTC
+
+[Phase 9.2.1](../integration/stage-9-2.md) verified Sites v13 against source commit `79f00b53e3d34b84d6a4c5bdca122ccf5aa2fc04`. That checkpoint preceded the separate v14 remediation (E11).

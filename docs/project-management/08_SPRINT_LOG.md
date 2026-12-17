@@ -15,7 +15,7 @@
 
 ## Current review queue
 
-PB01 and PB02 are complete for this documentation update. PB03 is the proposed next technical item. These are backlog entries without a sprint assignment. No burndown, velocity or hours can be computed.
+PB01 and PB02 are complete for this documentation update. PB03, PB14 and PB15 are complete locally. PB16 shipped in v14 and PB18 passed locally (E11). PB17 remains pending. These are backlog entries without a sprint assignment. No burndown, velocity or hours can be computed.
 
 ## Protocol for future entries
 

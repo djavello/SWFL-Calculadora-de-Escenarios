@@ -2,6 +2,17 @@
 
 This record follows the supplied stage labels. No release dates or version tags are inferred. Independent documentation for Stages 1–6 was unavailable. The simulator filename identifies a dependency without establishing a development history.
 
+## 2026-12-17 UTC · [Sites v14 and local service](docs/integration/local-service.md)
+
+- Removed the unused static dataset and verified anonymous cache responses and dashboard interactions at the existing URL.
+- Tested the loopback FastAPI adapter against Stage 8 across 243 paths. Public integration remains pending.
+
+## Integration preparation · 2026-12-16 UTC · [Stage 9.2](docs/integration/stage-9-2.md)
+
+- Verified a private source backup of Sites v13 and flagged an existing static asset exposure for review.
+- Aligned 14 indicators and seven controls offline. Checked 243 paths without changing the engine or public site.
+- Assessed free hosting options. Remote deployment and browser parity remain pending.
+
 ## Project management and dashboard architecture
 
 - Added eleven [management records](docs/project-management/README.md), the evidence register and three management diagrams in SVG and Mermaid.

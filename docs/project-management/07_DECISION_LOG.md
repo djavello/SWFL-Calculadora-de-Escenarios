@@ -17,7 +17,9 @@ Dates use UTC. A commit establishes when the record entered Git. It cannot estab
 | D07 | Allow public use of the prototype. | E07. Public policy updated independently of the saved version. | Policy timestamp December 16, 2026 at 05:10:19 UTC. |
 | D08 | Show research assistance across stages and call the audit structural. | G04. Ridge remains a separate branch. | Committed December 16, 2026 at 05:35:52 UTC. |
 | D09 | Keep engine-to-web integration pending verification. | E08, PB03–05. Require field mapping, execution evidence and numerical comparison. | Current review instruction. No historical date assigned. |
+| D10 | Preserve Sites v13 and align fields offline before service work. | E10 · PB03, PB14–15. Keep the URL and Python formulas unchanged. | Recorded 2026-12-16 UTC. |
+| D11 | Remove the unused dataset while preserving the prototype. Keep Python on loopback. | E11 · PB16 and PB18 | Recorded 2026-12-17 UTC. |
 
 ## Open decisions
 
-The analyst must resolve the two indicator differences before numerical comparison. Record each future decision with its actual timestamp, alternatives considered, supporting artifact and affected backlog IDs.
+The approved plan resolves the two definitions locally (E10). Live adoption and hosting selection remain open. Record each future decision with its actual timestamp, alternatives considered, supporting artifact and affected backlog IDs.

@@ -18,8 +18,8 @@ The codes below group work by deliverable. They do not represent historical stag
 | 2.2 | Modeling · Conditional engine | Implemented · simulator, conservative response and horizon logic (E03) | PB11 |
 | 3.1 | Validation · Structural audit | Completed · paths, supply, counts and bounds (E05) | PB11 |
 | 3.2 | Validation · Web parity | Pending · mappings and execution trace required (E08) | PB05 |
-| 4.1 | Interface · Prototype | Published · site v13 and public policy (E07) | PB12 |
-| 4.2 | Interface · Indicator contract | Pending · two mismatched definitions (E03, E08) | PB03 |
+| 4.1 | Interface · Prototype | Published · site v14 (E07, E11) | PB12, PB16 |
+| 4.2 | Interface · Indicator contract | Mapping and local adapter verified · live parity pending (E10, E11) | PB03, PB18 |
 | 4.3 | Interface · Integration check | Pending verification · prototype displays a disconnect notice (E08) | PB04 |
 | 5.1 | Governance · Scientific architecture | Published · G03 and G04 | PB13 |
 | 5.2 | Governance · Dashboard diagrams | Completed · dashboard review (E08) | PB02 |
