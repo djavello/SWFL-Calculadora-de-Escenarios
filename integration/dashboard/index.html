@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10263b">
+  <title>SWFL MarketLab | Calculadora privada</title>
+  <meta name="description" content="Calculadora privada a pantalla completa de un simulador inmobiliario para nueve ciudades del suroeste de Florida.">
+  <style>
+    :root{--navy:#11263c;--navy2:#173d53;--teal:#078a84;--mint:#3ac5b3;--ink:#193142;--muted:#697d8a;--line:#dfe9ed;--bg:#f1f5f8;--white:#fff}
+    *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+    button,input,select{font:inherit}button{cursor:pointer}
+    button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #56b7ee;outline-offset:2px}
+    .topbar{height:64px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;gap:22px;padding:0 22px;color:#fff}
+    .brand{display:flex;align-items:center;gap:11px;min-width:247px}.brandmark{width:37px;height:37px;display:grid;place-items:center;background:#1b726e;border:1px solid #48b8ae;border-radius:11px;font-weight:900;color:#defcf6;font-size:16px;letter-spacing:-1px}
+    .brand-title{font-size:19px;font-weight:850;letter-spacing:-.7px;line-height:1.05}.brand-sub{color:#a6c1cc;font-size:12px;margin-top:3px}
+    .nav{display:flex;gap:5px;padding:4px;background:#1c3850;border:1px solid #2d4b5f;border-radius:11px}
+    .nav button{border:0;background:transparent;color:#bcd0d9;border-radius:8px;padding:9px 16px;font-weight:650;font-size:13px;white-space:nowrap}
+    .nav button.active{background:#f2f8f8;color:#153c4b;box-shadow:0 1px 3px #0002}
+    .demo-badge{font-size:12px;color:#b2ece2;border:1px solid #367e7c;background:#20514f;padding:8px 12px;border-radius:20px;white-space:nowrap;font-weight:750}
+    .main{height:calc(100dvh - 64px);display:grid;grid-template-columns:minmax(0,7fr) minmax(330px,3fr);gap:10px;padding:10px;min-height:0;overflow:hidden}
+    .left,.right{min-height:0;min-width:0}.left{display:flex;flex-direction:column;gap:8px}.right{background:var(--white);border:1px solid #dbe7eb;border-radius:16px;box-shadow:0 3px 15px #172f3a0a;display:flex;flex-direction:column;overflow:hidden}
+    .view-head{height:43px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 5px;order:0}
+    .eyebrow{font-size:11px;color:var(--teal);font-weight:850;letter-spacing:1.25px;text-transform:uppercase}.view-title{font-size:23px;font-weight:850;letter-spacing:-.85px;margin:1px 0 0;line-height:1.25}
+    .period{color:#647b88;font-size:12px;background:#e4edf1;border:1px solid #d4e1e5;padding:9px 11px;border-radius:9px;white-space:nowrap}
+    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex-shrink:0;order:2}
+    .kpi{border:1px solid #dce8ec;border-radius:14px;background:#fff;padding:8px 12px;min-height:74px;box-shadow:0 2px 9px #16374906}
+    .kpi-name{font-size:12px;color:#617988;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kpi-value{font-size:25px;font-weight:850;letter-spacing:-.8px;margin-top:5px;white-space:nowrap;font-variant-numeric:tabular-nums}.kpi-change{font-size:11px;font-weight:800;color:#087c72;margin-top:1px}
+    .surface{border:1px solid #dbe7ec;background:#fff;border-radius:15px;box-shadow:0 3px 13px #193a4c08;min-height:0;overflow:hidden}
+    .graph-top{order:1;flex:0 0 224px;display:flex;flex-direction:column;padding:8px 16px 6px;min-height:0}.graph-bottom{order:3;flex:1;display:flex;flex-direction:column;padding:10px 16px 9px;min-height:0}
+    .panel-line{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:31px;flex-shrink:0}.panel-title{font-weight:800;font-size:16px;letter-spacing:-.32px}.panel-explain{font-size:11px;color:#7b909a;font-weight:650}
+    .ranking{display:grid;grid-template-rows:repeat(9,minmax(0,1fr));gap:2px;flex:1;min-height:0;padding-top:5px}
+    .comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr));grid-auto-flow:column;gap:4px 20px;flex:1;min-height:0;padding-top:6px}
+    .comp-row{display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0;min-height:0;border-bottom:1px solid #ecf2f4;padding:1px 3px}
+    .comp-head{display:grid;grid-template-columns:minmax(95px,1fr) auto 56px;align-items:center;gap:7px;min-width:0}
+    .comp-name{color:#355665;font-size:12px;font-weight:750;line-height:1.12;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .comp-values{font-size:10px;color:#617d89;font-variant-numeric:tabular-nums;white-space:nowrap}.comp-values strong{color:#1c4855;font-weight:850}
+    .comp-track{position:relative;height:6px;flex-shrink:0;background:linear-gradient(90deg,#fff3ea 0 49.8%,#d2dfe4 49.8% 50.2%,#e9f7f3 50.2% 100%);border-radius:12px;overflow:hidden}
+    .comp-effect{position:absolute;top:0;height:6px;border-radius:8px;background:#139a8d;transition:width .17s,left .17s}.comp-effect.negative{background:#db9558}.comp-effect.zero{background:#91a7ae}
+    .comp-delta{text-align:right;font-size:11px;font-weight:850;color:#078377;white-space:nowrap}.comp-delta.down{color:#bc7650}.comp-delta.zero{color:#90a1a9}
+    .rank-row{display:grid;grid-template-columns:108px minmax(0,1fr) 75px;gap:12px;align-items:center;min-height:0}.rank-name{font-size:12px;color:#425f6f;font-weight:720;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .rank-track{height:12px;background:#edf3f5;border-radius:8px;overflow:hidden}.rank-bar{background:linear-gradient(90deg,#64beb6,#078b85);height:100%;border-radius:8px;transition:width .18s}.rank-row.focus .rank-bar{background:linear-gradient(90deg,#f1bd84,#e08d40)}
+    .rank-value{font-size:12px;color:#273f4c;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}.rank-row.focus .rank-name{color:#a96227;font-weight:850}
+    .trend-container{flex:1;min-height:0;position:relative;padding:4px 0 0}.trend-container svg{width:100%;height:100%;display:block}.chart-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:12px;color:#647f8d;margin-top:4px;flex-shrink:0;gap:5px 10px}
+    .trend-pick{display:flex;align-items:center;gap:9px;min-width:0}.trend-pick label{white-space:nowrap;font-size:12px}.trend-pick select{width:235px;height:34px;font-size:13px;background-color:#f7fbfb}.trend-summary{color:#0a7a72;font-weight:850;font-size:12px;white-space:nowrap}.trend-axis{fill:#687f8c;font-size:17px;font-weight:700}.trend-label{fill:#305565;font-size:18px;font-weight:800}.trend-note{font-size:11px;color:#7b8f99;margin-top:4px;flex-shrink:0}.legend .swatch{height:0;border-top:3px dashed #688c9d;background:none}.legend .swatch.future{height:4px;border:0;background:#049f93}
+    .legend{display:flex;align-items:center;gap:13px}.legend-item{display:flex;align-items:center;gap:6px}.swatch{width:15px;height:3px;background:#688c9d;border-radius:3px}.swatch.future{background:#049f93}
+    .right-head{padding:14px 17px 10px;border-bottom:1px solid #e9eff1;flex-shrink:0}.right-head-title{display:flex;justify-content:space-between;align-items:center;gap:7px}.right-head h2{font-size:17px;margin:0;letter-spacing:-.5px}.aside-chip{background:#e4f6f0;color:#10776c;font-size:10px;font-weight:850;padding:5px 7px;border-radius:6px;white-space:nowrap}
+    .right-description{font-size:12px;color:#6f8793;margin-top:5px}.selection{display:grid;grid-template-columns:1.3fr .7fr;gap:9px;margin-top:10px}
+    label{font-size:12px;color:#536f7d;font-weight:750;display:block}.selection label{margin-bottom:5px}
+    select{width:100%;appearance:none;background:#f8fbfc;border:1px solid #d3e1e6;border-radius:8px;height:35px;color:#243f50;font-size:12px;font-weight:750;padding:0 23px 0 9px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23567480' stroke-width='2'/%3E%3C/svg%3E");background-position:right 8px center;background-repeat:no-repeat}
+    .sliders{padding:9px 17px 3px;flex:1;display:flex;flex-direction:column;justify-content:space-around;min-height:0;gap:3px;overflow:hidden}
+    .date-selection{display:grid;grid-template-columns:1fr 1.05fr;gap:9px;margin-top:8px}.date-selection label{margin-bottom:4px}
+    input[type=date]{width:100%;height:35px;border:1px solid #d3e1e6;border-radius:8px;background:#f8fbfc;color:#243f50;padding:0 6px;font-size:12px;font-weight:720}
+    .date-note{margin-top:6px;font-size:11px;color:#0a766e;font-weight:750}
+    .control.numeric{display:grid;grid-template-columns:minmax(0,1fr) minmax(115px,42%);grid-template-rows:minmax(27px,1fr) 17px;gap:0 10px;align-items:center;border-bottom:1px solid #edf2f3;padding:5px 0;min-height:51px}
+    .control.numeric:last-child{border:0}.control.numeric>label{font-size:13px;color:#284959;font-weight:760;white-space:normal;line-height:1.2}
+    .num-wrap{height:36px;display:flex;align-items:center;border-radius:9px;border:1px solid #cbdfe3;background:#f9fcfc;overflow:hidden}
+    .num-unit{font-size:12px;color:#52727b;font-weight:800;padding-left:8px;flex-shrink:0}
+    .num-wrap input{min-width:0;width:100%;height:100%;border:0;background:transparent;color:#163b49;text-align:right;padding:0 9px 0 2px;font-size:14px;font-weight:850;outline:0;font-variant-numeric:tabular-nums}
+    .num-wrap:focus-within{border-color:#078b82;box-shadow:0 0 0 2px #98dad0}.num-wrap.edited{border-color:#41ad9f;background:#ecfaf5}
+    input.abs-slider{grid-column:1/-1;grid-row:2;width:100%;height:17px;margin:0;accent-color:#07968c;cursor:pointer}
+    .control{padding:3px 0;min-height:0}.control-top{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-bottom:1px}.control-top label{color:#2e4b5a;font-weight:750;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .control-value{font-size:12px;font-weight:850;min-width:49px;text-align:center;padding:4px 5px;border-radius:6px;background:#edf4f6;color:#4f6975;white-space:nowrap}.control-value.changed{background:#d8f3ec;color:#087669}
+    input[type=range]{display:block;width:100%;height:16px;margin:3px 0 0;accent-color:#078d85;cursor:pointer}
+    .control-marks{display:flex;justify-content:space-between;font-size:9px;color:#9eacb5;margin-top:-2px}
+    .right-foot{border-top:1px solid #e3edef;padding:12px 17px 14px;flex-shrink:0;background:#fbfdfd}
+    .action{display:grid;grid-template-columns:1fr auto;gap:8px}.primary{background:#087f77;color:white;border:0;border-radius:9px;min-height:39px;font-weight:800;font-size:13px}.primary:hover{background:#086760}.secondary{background:#eaf1f3;border:0;color:#4c6874;border-radius:9px;min-height:39px;padding:0 12px;font-weight:800;font-size:12px}.secondary:hover{background:#dce8ec}
+    .right-foot p{font-size:10px;color:#879aa4;text-align:center;margin:8px 0 0;line-height:1.2}
+    .alt-panel{flex:1;display:none;min-height:0;padding:16px}.alt-panel.active{display:block}.dashboard-panel.hidden{display:none}
+    .metric-grid{height:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,1fr);gap:10px}
+    .metric{border-radius:12px;background:#fff;border:1px solid #dce8ed;padding:15px 13px;min-height:0;overflow:hidden}.metric strong{display:block;font-size:13px;color:#647f8d;font-weight:750;line-height:1.25}.metric span{display:block;margin-top:8px;font-size:20px;font-weight:850;letter-spacing:-.5px}.metric small{font-size:11px;color:#0d877d;font-weight:750}
+    .relations{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:13px;height:100%}.relation{padding:26px;border:1px solid #dce8ed;border-radius:14px;background:#fff}.relation .num{color:#078b80;font-size:13px;font-weight:800}.relation h3{font-size:19px;margin:12px 0}.relation p{font-size:14px;line-height:1.5;color:#67808d}
+    .overlay{position:fixed;inset:0;z-index:20;background:#102839ad;display:none;align-items:center;justify-content:center;padding:18px}.overlay.open{display:flex}.dialog{width:min(690px,95vw);background:white;border-radius:18px;padding:27px;box-shadow:0 26px 80px #071b2970;position:relative}.dialog h2{margin:5px 0 7px;font-size:23px}.dialog p{font-size:14px;color:#57717e;line-height:1.6}.close{position:absolute;right:20px;top:16px;border:0;border-radius:8px;width:33px;height:33px;background:#edf3f4;font-size:22px;color:#506b77}
+    .analysis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.analysis-card{border:1px solid #daeaeb;border-radius:11px;padding:14px;background:#f7fbfb}.analysis-card span{font-size:12px;color:#698390}.analysis-card strong{display:block;margin:7px 0 0;font-size:19px;color:#126d69}.analysis-note{background:#fff8ec;border:1px solid #f4e2c3;color:#855a2d!important;padding:13px;border-radius:10px;margin-top:19px}
+    .interpret-panel.active{display:flex;flex-direction:column;gap:12px;padding:0 5px 12px 0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-color:#9fc4c6 #edf4f5;order:1}
+    .interpret-hero{flex:0 0 auto;background:linear-gradient(120deg,#12364a,#087d77);color:#fff;border-radius:15px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .interpret-hero .eyebrow{color:#a9eee4}.interpret-hero h2{margin:4px 0 5px;font-size:21px;line-height:1.15;letter-spacing:-.5px}.interpret-hero p{margin:0;font-size:12px;color:#d7eeeb;line-height:1.45;max-width:700px}.interpret-tag{background:#ffffff19;color:#d9fff8;border:1px solid #81c8c5;white-space:nowrap;border-radius:20px;padding:9px 12px;font-size:11px;font-weight:850}
+    .insight-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;flex:0 0 auto}
+    .insight-card{background:#fff;border:1px solid #dbe8eb;border-radius:14px;padding:15px 15px 13px;min-width:0;box-shadow:0 2px 10px #132f4008}
+    .insight-top{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:900;color:#547584;text-transform:uppercase;letter-spacing:.5px}.insight-symbol{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:#e4f5f1;color:#07847b;font-size:17px;font-weight:900}
+    .insight-card h3{font-size:16px;line-height:1.24;letter-spacing:-.3px;margin:12px 0 7px}.insight-card p{font-size:12px;line-height:1.45;color:#607a87;margin:0;min-height:48px}
+    .insight-facts{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.insight-fact{background:#f1f7f7;border:1px solid #e1ecee;border-radius:7px;padding:6px 8px;font-size:11px;font-weight:800;color:#335666;white-space:nowrap}.insight-fact.up{background:#e3f8f2;color:#097d6e}.insight-fact.down{background:#fff1e8;color:#ac6739}
+    .relationship-strip{border:1px solid #d7e6e8;background:#fff;border-radius:14px;padding:14px 16px;flex:0 0 auto}.interpret-section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}.interpret-section-title strong{font-size:15px}.interpret-section-title span{font-size:11px;color:#8095a0}
+    .relationship-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.flow-node{position:relative;background:#f3f8f9;border-radius:10px;border:1px solid #e0ecef;padding:11px 10px;min-width:0;text-align:center}.flow-node:not(:last-child):after{content:'›';position:absolute;right:-10px;top:50%;transform:translateY(-50%);color:#158d85;font-size:24px;font-weight:900;z-index:2}.flow-node small{display:block;color:#5a7987;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.flow-node strong{display:block;font-size:20px;color:#087f77;margin-top:4px;font-variant-numeric:tabular-nums}.flow-node.down strong{color:#ba794b}.flow-node.flat strong{color:#7f959e}
+    .evidence-panel{background:#fff;border:1px solid #dbe7ec;border-radius:14px;padding:15px 16px;flex:0 0 auto}.evidence-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.evidence-card{background:#f6fafa;border:1px solid #dfebed;border-radius:11px;padding:13px;min-width:0}.evidence-card small{display:block;font-size:12px;color:#547786;font-weight:800}.evidence-card strong{display:block;font-size:24px;color:#0a7973;margin:7px 0;font-variant-numeric:tabular-nums;letter-spacing:-.6px}.evidence-card p{font-size:12px;color:#4f6e7a;line-height:1.5;margin:0}.evidence-formula{display:block;font-size:11px;font-weight:800;color:#78909a;padding-top:8px;border-top:1px solid #e1ebee;margin-top:10px}.evidence-context{font-size:11px;color:#8798a1;margin-top:10px}
+    .insight-fact{font-size:12px;white-space:normal}.flow-node strong{font-size:15px;line-height:1.35}.evidence-card strong{font-size:19px;line-height:1.35}.evidence-card p{font-size:13px}.evidence-formula{font-size:12px;line-height:1.5}
+    .signal-panel{background:white;border:1px solid #dbe7ec;border-radius:14px;padding:14px 16px;flex:0 0 auto;min-height:240px;display:flex;flex-direction:column}.signal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(2,minmax(80px,1fr));gap:7px;flex:1;min-height:0}.signal-tile{background:#f6fafb;border:1px solid #e6eff1;border-radius:9px;padding:10px 8px;display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0}.signal-tile span{color:#607b89;font-weight:750;font-size:11px;line-height:1.2}.signal-tile strong{font-size:17px;letter-spacing:-.4px;color:#0a8277}.signal-tile.down strong{color:#bf7a4c}.signal-tile.flat strong{color:#879ba3}.signal-foot{font-size:10px;color:#899aa2;margin-top:7px}
+    .signal-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(76px,1fr))}.signal-tile span{font-size:12px}.signal-tile strong{font-size:15px;line-height:1.3;white-space:normal}.signal-tile small{font-size:11px;color:#6b8793;font-weight:700}.signal-foot{font-size:11px}
+    .final-summary{background:#fff;border:1px solid #d3e5e6;border-radius:14px;padding:18px;flex:0 0 auto;margin-bottom:8px}.final-summary h3{margin:0 0 5px;font-size:19px;color:#153b4a}.final-summary-intro{font-size:13px;color:#607b86;margin:0 0 14px;line-height:1.5}.summary-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.summary-group{border-radius:11px;border:1px solid #deeaed;background:#f7fbfb;padding:14px;min-width:0}.summary-group h4{font-size:15px;color:#124657;margin:0 0 7px}.summary-group p{font-size:13px;line-height:1.5;color:#4d6b77;margin:0 0 11px}.summary-signals{display:flex;flex-wrap:wrap;gap:6px}.summary-signals span{font-size:11px;font-weight:750;background:#e8f0f3;color:#3c6875;border:1px solid #dce9eb;border-radius:7px;padding:5px 7px}.summary-signals span.up{background:#e4f5ef;color:#137767}.summary-signals span.down{background:#fff0e4;color:#ad683c}.summary-conclusion{margin-top:13px;border-radius:11px;background:#e4f4f1;border:1px solid #b9ded8;padding:14px 16px;color:#145c57}.summary-conclusion strong{display:block;font-size:15px;margin-bottom:5px}.summary-conclusion p{font-size:14px;line-height:1.55;margin:0}
+    @media(max-height:780px) and (min-width:1001px){.interpret-panel.active{gap:7px}.interpret-hero{padding:11px 15px}.interpret-hero h2{font-size:18px}.insight-card{padding:10px 11px}.insight-card h3{margin:7px 0 5px;font-size:15px}.insight-card p{min-height:37px;font-size:11px}.insight-facts{margin-top:8px}.relationship-strip{padding:9px 12px}.flow-node{padding:7px}.signal-panel{padding:10px}.signal-tile{padding:6px}}
+    @media(max-width:1000px){.interpret-panel.active{height:auto;overflow:visible}.insight-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.signal-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto}.signal-tile{min-height:90px}}
+    @media(max-width:600px){.interpret-hero{align-items:flex-start;flex-direction:column}.insight-cards,.evidence-grid,.summary-groups{grid-template-columns:1fr}.insight-card p{min-height:0}.relationship-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-node:nth-child(2):after{display:none}.signal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-height:780px){.main{gap:8px;padding:8px}.left{gap:6px}.view-head{height:38px}.view-title{font-size:20px}.kpi{min-height:65px;padding:7px 10px}.kpi-value{font-size:21px}.graph-top{flex-basis:214px;padding:7px 12px 5px}.graph-bottom{padding:8px 12px}.right-head{padding:9px 14px 7px}.sliders{padding:4px 14px 0;gap:1px}.control.numeric{min-height:44px;padding:1px 0;grid-template-rows:29px 13px}.num-wrap{height:29px}input.abs-slider{height:13px}.right-foot{padding:8px 14px 10px}.right-foot p{font-size:9px;margin:5px 0 0}}
+    @media(max-width:990px){.main{grid-template-columns:minmax(0,1fr) 305px}.comparison{gap:3px 8px}.comp-head{grid-template-columns:minmax(70px,1fr) auto 43px;gap:4px}.comp-name,.comp-values strong{font-size:10px}.comp-values{font-size:9px}.comp-delta{font-size:10px}.rank-row{grid-template-columns:94px minmax(0,1fr) 63px;gap:8px}.rank-value{font-size:11px}.kpi-value{font-size:19px}.kpi-name{font-size:11px}.view-title{font-size:19px}.topbar{gap:9px;padding:0 12px}.brand{min-width:0}.brand-sub{display:none}.nav button{padding:8px 10px}.demo-badge{font-size:10px}}
+    @media(max-width:1000px){html,body{height:auto;overflow:auto}.topbar{height:auto;min-height:62px;flex-wrap:wrap;padding:12px}.main{height:auto;min-height:0;display:flex;flex-direction:column-reverse;overflow:visible}.right,.left{height:auto;overflow:visible}.right{order:1}.left{order:2;min-height:0}.sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px;padding:14px 17px}.control.numeric{min-height:65px}.graph-top{min-height:345px;flex:none}.graph-bottom{min-height:420px;flex:none}.trend-container{min-height:310px}.alt-panel{min-height:520px}.right-foot{padding:12px 17px}.view-head{order:0}.kpis{order:2}.nav{margin:0 auto}}
+    @media(max-width:600px){.nav{order:3;width:100%;justify-content:center}.nav button{flex:1}.demo-badge{font-size:10px}.brand-title{font-size:17px}.main{padding:9px}.sliders{grid-template-columns:1fr}.graph-top{min-height:515px}.comparison{grid-template-columns:1fr;grid-template-rows:repeat(14,minmax(0,1fr));grid-auto-flow:row}.graph-bottom{min-height:410px}.panel-line{align-items:flex-start;flex-direction:column;gap:6px}.trend-pick{width:100%}.trend-pick select{flex:1;width:auto}.kpis{grid-template-columns:repeat(2,1fr)}.metric-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(7,minmax(85px,auto))}.relations{grid-template-columns:1fr;grid-template-rows:auto}.analysis-grid{grid-template-columns:1fr}.chart-foot{justify-content:flex-start}.trend-note{line-height:1.4}}
+  </style>
+<style>body:not([data-ready="ok"]) .left{visibility:hidden}.trend-pick select{max-width:200px}</style></head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brandmark">SW</div><div><div class="brand-title">SWFL <span style="color:#4ee0c6">MarketLab</span></div><div class="brand-sub">Simulador inmobiliario · 9 ciudades</div></div></div>
+    <nav class="nav" aria-label="Secciones"><button class="active" data-tab="general">Panorama</button><button data-tab="interpret">Interpretación</button><button data-tab="indicators">14 indicadores</button><button data-tab="relations">Relaciones</button></nav>
+    <div class="demo-badge">PRIVADO · PYTHON LOCAL · V3</div>
+  </header>
+  <main class="main">
+    <section class="left" aria-label="Gráficos del escenario">
+      <div class="view-head"><div><div class="eyebrow">ESCENARIO DE MERCADO</div><h1 class="view-title" id="main-title"></h1></div><div class="period" id="period-label"></div></div>
+      <div class="kpis dashboard-panel" id="kpis">
+        <article class="kpi"><div class="kpi-name">Precio mediano</div><div class="kpi-value" id="kpi-price"></div><div class="kpi-change" id="delta-price">Escenario sin cambios</div></article>
+        <article class="kpi"><div class="kpi-name">Ventas</div><div class="kpi-value" id="kpi-sales"></div><div class="kpi-change" id="delta-sales">Escenario sin cambios</div></article>
+        <article class="kpi"><div class="kpi-name">Inventario</div><div class="kpi-value" id="kpi-inventory"></div><div class="kpi-change" id="delta-inventory">Escenario sin cambios</div></article>
+        <article class="kpi"><div class="kpi-name">Meses de oferta</div><div class="kpi-value" id="kpi-supply"></div><div class="kpi-change" id="delta-supply">Escenario sin cambios</div></article>
+      </div>
+      <article class="surface graph-top dashboard-panel" id="ranking-panel">
+        <div class="panel-line"><div class="panel-title">Respuesta de los 14 indicadores</div><div class="panel-explain">Centro = sin cambio · Verde: aumenta · Naranja: disminuye</div></div>
+        <div class="comparison" id="comparison"></div>
+      </article>
+      <article class="surface graph-bottom dashboard-panel" id="trend-panel">
+        <div class="panel-line"><div class="panel-title">Evolución mensual</div><div class="trend-pick"><label for="trend-variable">Indicador</label><select id="trend-variable"><option value="price">Precio de venta</option><option value="sales">Viviendas vendidas</option><option value="listings">Nuevos listados</option><option value="inventory">Inventario</option><option value="pending">Ventas pendientes</option><option value="days">Días en mercado</option><option value="asking">Precio nuevos listados</option></select></div></div>
+        <div class="trend-container"><svg id="trend-svg" viewBox="0 0 900 230" preserveAspectRatio="none" role="img" aria-label="Comparación mensual del escenario base y el modificado"></svg></div>
+        <div class="chart-foot"><div class="legend"><span class="legend-item"><i class="swatch"></i> Escenario base</span><span class="legend-item"><i class="swatch future"></i> Valor estimado</span></div><div class="trend-summary" id="trend-summary"></div><div id="trend-range"></div></div>
+        <div class="trend-note" id="trend-note">Simulación privada de etapa 8.</div>
+      </article>
+      <section class="alt-panel interpret-panel" id="interpret-panel" aria-label="Interpretación dinámica del escenario">
+        <div class="interpret-hero"><div><div class="eyebrow">LECTURA DEL ESCENARIO</div><h2 id="interpret-headline">Interpretación de los cambios</h2><p id="interpret-subline">Comparación al cierre del horizonte.</p></div><span class="interpret-tag">SIMULACIÓN · NO PRONÓSTICO</span></div>
+        <div class="insight-cards" id="insight-cards"></div>
+        <div class="relationship-strip"><div class="interpret-section-title"><strong>Así cambiaría el mercado</strong><span>Base → En tu escenario</span></div><div class="relationship-flow" id="relationship-flow"></div></div>
+        <div class="evidence-panel"><div class="interpret-section-title"><strong>¿Qué podría significar para el mercado?</strong><span>Explicación sencilla del escenario</span></div><div class="evidence-grid" id="evidence-grid"></div><div class="evidence-context">Son posibles consecuencias del escenario simulado, no resultados observados ni predicciones garantizadas.</div></div>
+        <div class="signal-panel"><div class="interpret-section-title"><strong>Los 14 indicadores, uno por uno</strong><span>Base → Valor estimado</span></div><div class="signal-grid" id="signal-grid"></div><div class="signal-foot">Simulación privada de etapa 8.</div></div>
+        <section class="final-summary" aria-label="Resumen final de los 14 indicadores"><h3>¿Qué nos dicen los 14 indicadores en conjunto?</h3><p class="final-summary-intro">Una lectura conjunta del escenario: precios, actividad, oferta y rapidez de venta. Cada indicador aparece una sola vez en su grupo.</p><div class="summary-groups" id="summary-groups"></div><div class="summary-conclusion"><strong>Conclusión del escenario</strong><p id="summary-conclusion-text"></p></div></section>
+      </section>
+      <div class="alt-panel" id="indicators-panel"><div class="metric-grid" id="metric-grid"></div></div>
+      <div class="alt-panel" id="relations-panel"><div class="relations"><div class="relation"><div class="num">RELACIÓN 01</div><h3>Precio ↔ Ventas</h3><p>Comparar cómo cambia el ritmo de compraventas cuando ajustas el precio de venta.</p></div><div class="relation"><div class="num">RELACIÓN 02</div><h3>Inventario ↔ Oferta</h3><p>Observar el efecto del inventario y las ventas sobre los meses de oferta.</p></div><div class="relation"><div class="num">RELACIÓN 03</div><h3>Nuevos listados ↔ Inventario</h3><p>Identificar escenarios de mayor o menor disponibilidad de viviendas.</p></div><div class="relation"><div class="num">RELACIÓN 04</div><h3>Pendientes ↔ Mercado</h3><p>Analizar cambios simultáneos en actividad, precios y velocidad de venta.</p></div></div></div>
+    </section>
+
+    <aside class="right" aria-label="Panel derecho de variables del escenario">
+      <div class="right-head"><div class="right-head-title"><h2>Modificar escenario</h2><span class="aside-chip">7 VARIABLES</span></div><div class="right-description">Los ajustes se aplican al primer mes.</div>
+        <div class="selection"><div><label for="city">Ciudad</label><select id="city"><option value="Cape Coral" selected>Cape Coral</option><option value="Fort Myers">Fort Myers</option><option value="Lehigh Acres">Lehigh Acres</option><option value="Estero">Estero</option><option value="Bonita Springs">Bonita Springs</option><option value="Naples">Naples</option><option value="Punta Gorda">Punta Gorda</option><option value="Port Charlotte">Port Charlotte</option><option value="Marco Island">Marco Island</option></select></div>
+          <div><label for="horizon">Horizonte</label><select id="horizon"><option value="4">4 meses</option><option value="5">5 meses</option><option value="6" selected>6 meses</option></select></div></div>
+        <div class="date-selection"><div><label for="date-preset">¿Cuándo ocurre?</label><select id="date-preset" disabled><option>Noviembre 2026</option></select></div><div><label for="event-date">Fecha del cambio</label><input id="event-date" type="date" disabled value="2026-11-01"></div></div>
+        <div class="date-note" id="date-note">Aplicación mensual desde la fecha indicada.</div>
+      </div>
+      <div class="sliders">
+        <div class="control numeric"><label for="price">Precio de venta</label><div class="num-wrap"><span class="num-unit">$</span><input id="price" type="number" min="1" step="1000" data-control></div><input class="abs-slider" id="slide-price" type="range" data-slider="price" aria-label="Ajustar precio de venta"></div>
+        <div class="control numeric"><label for="sales">Viviendas vendidas</label><div class="num-wrap"><input id="sales" type="number" min="1" step="1" data-control></div><input class="abs-slider" id="slide-sales" type="range" data-slider="sales" aria-label="Ajustar viviendas vendidas"></div>
+        <div class="control numeric"><label for="listings">Nuevos listados</label><div class="num-wrap"><input id="listings" type="number" min="0" step="1" data-control></div><input class="abs-slider" id="slide-listings" type="range" data-slider="listings" aria-label="Ajustar nuevos listados"></div>
+        <div class="control numeric"><label for="inventory">Inventario disponible</label><div class="num-wrap"><input id="inventory" type="number" min="0" step="1" data-control></div><input class="abs-slider" id="slide-inventory" type="range" data-slider="inventory" aria-label="Ajustar inventario"></div>
+        <div class="control numeric"><label for="pending">Ventas pendientes</label><div class="num-wrap"><input id="pending" type="number" min="0" step="1" data-control></div><input class="abs-slider" id="slide-pending" type="range" data-slider="pending" aria-label="Ajustar ventas pendientes"></div>
+        <div class="control numeric"><label for="days">Días en mercado</label><div class="num-wrap"><input id="days" type="number" min="1" step="1" data-control></div><input class="abs-slider" id="slide-days" type="range" data-slider="days" aria-label="Ajustar días en mercado"></div>
+        <div class="control numeric"><label for="asking">Precio de nuevos listados</label><div class="num-wrap"><span class="num-unit">$</span><input id="asking" type="number" min="1" step="1000" data-control></div><input class="abs-slider" id="slide-asking" type="range" data-slider="asking" aria-label="Ajustar precio de nuevos listados"></div>
+      </div>
+      <div class="right-foot"><div class="action"><button class="primary" id="analyze">Ver análisis del escenario</button><button class="secondary" id="reset">Restablecer</button></div></div>
+    </aside>
+  </main>
+  <script>
+    const controls=['price','sales','listings','inventory','pending','days','asking'];
+    const $=id=>document.getElementById(id);
+    const fmtUsd=x=>'$'+Math.round(x).toLocaleString('en-US');
+    const fmtPct=x=>(x>0?'+':'')+x.toFixed(1)+'%';
+    const shortMonth=d=>d.toLocaleDateString('es-ES',{month:'short',year:'numeric'});
+let rows=[],seq=0,delay;
+const monthDate=r=>new Date(r.month+'-01T00:00:00');
+const interventionDate=()=>monthDate(rows[0]);
+const period=r=>monthDate(r).toLocaleDateString('es-ES',{month:'long',year:'numeric'});
+const baseValues=()=>rows[0].baseline;
+const fields=[
+  {
+    "key": "price",
+    "label": "Precio mediano de venta",
+    "unit": "USD",
+    "decimals": 0
+  },
+  {
+    "key": "sales",
+    "label": "Viviendas vendidas",
+    "unit": "homes",
+    "decimals": 0
+  },
+  {
+    "key": "listings",
+    "label": "Nuevos listados",
+    "unit": "homes",
+    "decimals": 0
+  },
+  {
+    "key": "inventory",
+    "label": "Inventario",
+    "unit": "homes",
+    "decimals": 0
+  },
+  {
+    "key": "pending",
+    "label": "Ventas pendientes",
+    "unit": "homes",
+    "decimals": 0
+  },
+  {
+    "key": "days",
+    "label": "Mediana de días en el mercado",
+    "unit": "days",
+    "decimals": 1
+  },
+  {
+    "key": "asking",
+    "label": "Mediana del precio de nuevos listados",
+    "unit": "USD",
+    "decimals": 0
+  },
+  {
+    "key": "supply",
+    "label": "Meses de oferta",
+    "unit": "months",
+    "decimals": 2
+  },
+  {
+    "key": "sqft",
+    "label": "Precio mediano por pie²",
+    "unit": "USD/ft²",
+    "decimals": 2
+  },
+  {
+    "key": "ratio",
+    "label": "Venta / listado promedio",
+    "unit": "%",
+    "decimals": 2
+  },
+  {
+    "key": "above",
+    "label": "Vendidas sobre listado",
+    "unit": "%",
+    "decimals": 2
+  },
+  {
+    "key": "below",
+    "label": "Vendidas bajo listado",
+    "unit": "%",
+    "decimals": 2
+  },
+  {
+    "key": "inventoryOver60",
+    "label": "Inventario de más de 60 días",
+    "unit": "%",
+    "decimals": 2
+  },
+  {
+    "key": "originalListRatio",
+    "label": "Venta / listado original promedio",
+    "unit": "%",
+    "decimals": 2
+  }
+];
+const format=(f,v)=> (f.unit.startsWith('USD')?'$':'')+v.toLocaleString('en-US',{minimumFractionDigits:f.decimals,maximumFractionDigits:f.decimals})+(f.unit==='%'?'%':'');
+const metricsFor=d=>fields.map(f=>[f.label,d.b[f.key],d.s[f.key],v=>format(f,v)]);
+function values(){
+ const {baseline:b,scenario:s}=rows.at(-1);
+ const impact=k=>b[k]?s[k]/b[k]-1:0;
+ const x=Object.fromEntries(controls.map(k=>[k,inputNumber(k)-Number($(k).dataset.base)]));
+ return {x,b,s,city:$('city').value,price:s.price,sale:s.sales,stock:s.inventory,supply:s.supply,priceImpact:impact('price'),salesImpact:impact('sales'),inventoryImpact:impact('inventory')};
+}
+function request(reset=false){
+ const id=++seq;
+ clearTimeout(delay);
+ document.body.dataset.ready='pending';
+ $('date-note').textContent='Calculando…';
+ const lock=b=>controls.forEach(k=>{$(k).disabled=$('slide-'+k).disabled=b});
+ if(reset) {rows=[];lock(true)}
+ reset=reset||!rows.length;
+ delay=setTimeout(async()=>{
+  try{
+   const edits={};
+   if(!reset)for(const k of controls){
+    const v=$(k).valueAsNumber;
+    if(!Number.isFinite(v)||v<=0||(['sales','listings','inventory','pending'].includes(k)&&!Number.isInteger(v)))throw Error();
+    if(v!==Number($(k).dataset.base)) edits[k]=v;
+   }
+   const payload={city:$('city').value,horizon:+$('horizon').value,edits};
+   const res=await fetch('/scenario',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)});
+   if(!res.ok)throw Error();
+   const next=await res.json();
+   if(id!==seq)return;
+   if(next.length!==payload.horizon)throw Error();
+   rows=next;
+   if(reset)resetNumberFields();
+   lock(false);render();
+   document.body.dataset.ready='ok';
+  }catch(err){
+   if(id!==seq)return;
+   document.body.dataset.ready='error';
+   $('date-note').textContent='Sin resultados. Revisa los valores o restablece el escenario.';
+  }
+ },100);
+}
+    function resetNumberFields(){const b=baseValues();controls.forEach(c=>{
+      const base=Number(b[c].toFixed(c==="days"?1:0)),slider=$('slide-'+c),step=(c==='price'||c==='asking')?1000:c==='days'?.1:1;
+      $(c).value=base;$(c).dataset.base=String(base);
+      const span=Math.max(step,Math.round(base*.5/step)*step);
+      slider.min=Math.max(Number($(c).min)||0,base-span);slider.max=base+span;slider.step=c==="days"?.1:1;slider.value=base;
+    });}
+    const inputNumber=c=>{const n=Number($(c).value);return Number.isFinite(n)&&$(c).value.trim()!==''?Math.max(Number($(c).min)||0,n):Number($(c).dataset.base)};
+    function comparisonChart(d){
+      const items=metricsFor(d);
+      $('comparison').innerHTML=items.map(([name,base,after,format],i)=>{
+        const change=base>0?(after/base-1)*100:0;
+        const delta=Math.abs(change)<.005?'0%':fmtPct(change);
+        const shade=Math.abs(change)<.005?'zero':change<0?'down':'';
+        const barWidth=Math.abs(change)<.005?0:Math.min(49,Math.max(2.8,Math.abs(change)/30*49));
+        const left=change<0?50-barWidth:50;
+        return `<div class="comp-row" title="${name}: ${format(base)} → ${format(after)}"><div class="comp-head"><span class="comp-name">${name}</span><span class="comp-values">${format(base)} → <strong>${format(after)}</strong></span><span class="comp-delta ${shade}">${delta}</span></div><div class="comp-track"><div class="comp-effect ${change<0?'negative':shade==='zero'?'zero':''}" style="left:${left.toFixed(2)}%;width:${barWidth.toFixed(2)}%"></div></div></div>`;
+      }).join('');
+    }
+    function trendChart(d){
+      const key=$('trend-variable').value;
+      const horizon=Number($('horizon').value);
+
+const total=rows.length,firstEstimated=0,monthAt=i=>new Date(rows[i].month+'-01T00:00:00');
+const base=rows.map(r=>r.baseline[key]),scenario=rows.map(r=>r.scenario[key]),reference=base.at(-1);
+      const minValue=Math.min(...base,...scenario),maxValue=Math.max(...base,...scenario);
+      // Integer multiples of the displayed unit keep ticks distinct on flat series.
+      const field=fields.find(f=>f.key===key), fmtAxis=v=>format(field,v);
+      const unit=10**(-field.decimals);
+      const spread=maxValue-minValue;
+      const pad=Math.max(2*unit,spread*.18,Math.abs(maxValue)*.005);
+      const lo=Math.max(0,Math.floor((minValue-pad)/unit)*unit);
+      const step=unit*Math.max(1,Math.ceil((maxValue+pad-lo)/(3*unit)));
+      const hi=lo+3*step;
+      const left=132,right=752;
+      const X=i=>left+i*(right-left)/(total-1),Y=v=>186-(v-lo)/(hi-lo)*150;
+      const line=arr=>arr.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+      const grid=[0,1,2,3].map(j=>{
+        const val=lo+j*step,y=Y(val);
+        return `<line x1="${left}" x2="${right}" y1="${y}" y2="${y}" stroke="#e3edf0"/><text x="${left-14}" y="${y+5}" text-anchor="end" class="trend-axis">${fmtAxis(val)}</text>`;
+      }).join('');
+      const ends=[{v:reference,color:'#688c9d'},{v:scenario.at(-1),color:'#078a80'}];
+      if(fmtAxis(ends[0].v)===fmtAxis(ends[1].v)) ends.shift();
+      ends.sort((a,b)=>b.v-a.v);
+      const mid=(Y(reference)+Y(scenario.at(-1)))/2;
+      const labels=ends.map(({v,color},i)=>{
+        const y=ends.length===1?Y(v):i===0?Math.min(Y(v),mid-14):Math.max(Y(v),mid+14);
+        return `<text x="${right+15}" y="${y}" dominant-baseline="middle" class="trend-label" style="fill:${color}">${fmtAxis(v)}</text>`;
+      }).join('');
+      const monthLabel=i=>monthAt(i).toLocaleDateString('es-ES',{month:'short'}).replace('.','')+' '+String(monthAt(i).getFullYear()).slice(2);
+      const tickStep=total>15?3:total>10?2:1;
+      const positions=Array.from({length:total},(_,i)=>i).filter(i=>i%tickStep===0||i===total-1||i===firstEstimated);
+      const ticks=[...new Set(positions)].map(i=>`<text x="${X(i)}" y="220" text-anchor="middle" class="trend-axis">${monthLabel(i)}</text>`).join('');
+      const marker=X(firstEstimated);
+
+      const changed=base.some((v,i)=>v!==scenario[i]);
+      const topValues=base.slice(firstEstimated).map((v,j)=>`${X(firstEstimated+j)},${Y(v)}`).join(' ');
+      const bottomValues=scenario.slice(firstEstimated).map((v,j)=>`${X(firstEstimated+j)},${Y(v)}`).reverse().join(' ');
+      const band=changed?`<polygon points="${topValues} ${bottomValues}" fill="#5fcabb" opacity=".22"/>`:'';
+      const difference=ends.length===2&&reference?fmtPct(100*(scenario.at(-1)/base.at(-1)-1)):'Sin cambios al cierre';
+      $('trend-svg').innerHTML=`${grid}${band}<line x1="${marker}" x2="${marker}" y1="23" y2="195" stroke="#e5a05b" stroke-width="2" stroke-dasharray="5 5"/><text x="${Math.min(725,marker+8)}" y="23" class="trend-label" fill="#aa742d">Inicio</text><path d="${line(base)}" fill="none" stroke="#688c9d" stroke-width="3.7" stroke-dasharray="9 7" stroke-linejoin="round" stroke-linecap="round"/><path d="${line(scenario)}" fill="none" stroke="#079b90" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(total-1)}" cy="${Y(base.at(-1))}" r="5" fill="#fff" stroke="#688c9d" stroke-width="3"/><circle cx="${X(total-1)}" cy="${Y(scenario.at(-1))}" r="6.5" fill="#079b90" stroke="white" stroke-width="2"/>${labels}${ticks}`;
+      // Fit unusually long currency amounts within the reserved gutters.
+      $('trend-svg').querySelectorAll('text').forEach(t=>{
+        const width=t.getComputedTextLength();
+        if(width>108){
+          t.setAttribute('textLength',108);
+          t.setAttribute('lengthAdjust','spacingAndGlyphs');
+        }
+      });
+      $('trend-summary').textContent='Diferencia estimada: '+difference;
+
+$('trend-note').textContent='Base y escenario mensual · Motor Python · Último mes en el resumen';
+      $('trend-range').textContent='Cambio: '+shortMonth(interventionDate())+' · '+horizon+' meses';
+    }
+    function render(){
+      const d=values();
+      const realChanged=controls.some(c=>d.x[c]!==0);
+      controls.forEach(c=>{
+        $(c).parentElement.classList.toggle('edited',Math.abs(d.x[c])>0.000001);
+        const slider=$('slide-'+c),value=inputNumber(c);
+        if(value<Number(slider.min))slider.min=value;
+        if(value>Number(slider.max))slider.max=value;
+        slider.value=value;
+      });
+      $('date-note').textContent='Controles · Primer mes · '+period(rows[0]);
+      $('main-title').textContent=d.city==='all'?'Las 9 ciudades del SWFL':d.city;
+      $('period-label').textContent='KPI al cierre · '+rows.length+' meses · '+period(rows.at(-1));
+      document.querySelectorAll('.kpi-name').forEach(el=>{
+        el.dataset.label ||= el.textContent;
+        el.textContent=shortMonth(monthDate(rows.at(-1)))+' · '+el.dataset.label;
+      });
+      $('kpi-price').textContent=fmtUsd(d.price);
+      $('kpi-sales').textContent=Math.round(d.sale).toLocaleString('en-US');
+      $('kpi-inventory').textContent=Math.round(d.stock).toLocaleString('en-US');
+      $('kpi-supply').textContent=d.supply.toFixed(2);
+      $('delta-price').textContent=realChanged?fmtPct(d.priceImpact*100)+' frente a base':'Escenario sin cambios';
+      $('delta-sales').textContent=realChanged?fmtPct(d.salesImpact*100)+' frente a base':'Escenario sin cambios';
+      $('delta-inventory').textContent=realChanged?fmtPct(d.inventoryImpact*100)+' frente a base':'Escenario sin cambios';
+      $('delta-supply').textContent=realChanged?fmtPct((d.supply/(d.b.supply)-1)*100)+' frente a base':'Escenario sin cambios';
+      comparisonChart(d);trendChart(d);renderMetrics(d);renderInterpretation(d);
+    }
+    function renderInterpretation(d){
+      const list=metricsFor(d);
+      // Compare the same month and precision shown on the cards.
+      const delta=i=>{
+        const rounded=v=>Number(v.toFixed(fields[i].decimals));
+        return rounded(list[i][2])-rounded(list[i][1]);
+      };
+      const direction=i=>delta(i)>0?'up':delta(i)<0?'down':'flat';
+      const beforeAfter=i=>`${list[i][3](list[i][1])} → ${list[i][3](list[i][2])}`;
+      const badge=(name,i)=>`<span class="insight-fact ${direction(i)}">${name}: ${beforeAfter(i)}</span>`;
+      const price=delta(0),sold=delta(1),stock=delta(3),supply=delta(7),pending=delta(4),days=delta(5);
+      const changed=controls.filter(c=>Math.abs(d.x[c])>.000001).length;
+      let headline='Sin cambios al cierre del escenario';
+      if(list.some((_,i)=>direction(i)!=="flat")){
+        if(price>0&&sold<0)headline='Precio más alto y menos ventas: podría costar más vender';
+        else if(price<0&&sold>0)headline='Precio más bajo y más ventas: el mercado podría moverse más';
+        else if(stock>0&&supply>0)headline='Más viviendas disponibles: podría aumentar la competencia';
+        else if(sold>0&&pending>0)headline='Más ventas y pendientes: mayor movimiento del mercado';
+        else headline='El escenario difiere de la base al cierre';
+      }
+      $('interpret-headline').textContent=headline;
+      $('interpret-subline').textContent=(d.city==='all'?'9 ciudades del SWFL':d.city)+' · '+changed+' de 7 variables ajustadas · '+$('horizon').value+' meses · Cambio desde '+shortMonth(interventionDate())+'.';
+      const priceMessage=price>0&&sold<0?'El precio mediano de venta sería mayor, mientras se venderían menos al mes. Podría ser más difícil encontrar comprador.':price<0&&sold>0?'Con precios más bajos y más ventas, el mercado podría encontrar compradores más rápidamente.':price>0?'Las viviendas tendrían un precio de venta mayor en este escenario.':price<0?'El precio de venta sería menor en este escenario.':'El precio se mantiene; la actividad depende de los otros cambios.';
+      const supplyMessage=supply>.05?'Al ritmo de ventas mostrado, harían falta más meses para vender un inventario equivalente.':supply<-.05?'Al ritmo de ventas mostrado, harían falta menos meses para vender un inventario equivalente.':'El inventario y las ventas dejan un tiempo de oferta similar al inicial.';
+      const velocityMessage=days>2?'Las viviendas permanecerían más días anunciadas antes de venderse.':days< -2?'Las viviendas permanecerían menos días anunciadas antes de venderse.':'Los días en mercado cambian poco. No se aprecia un cambio claro en la rapidez de venta.';
+      const priceHeading=price>0&&sold<0?'Precio arriba, ventas abajo':price<0&&sold>0?'Precio abajo, ventas arriba':price>0?'El precio sube':price<0?'El precio baja':'Precio sin cambio';
+      const cards=[
+        {icon:'$',area:'PRECIO Y VENTAS',title:priceHeading,text:priceMessage,facts:[badge('Precio',0),badge('Ventas al mes',1)]},
+        {icon:'⌂',area:'VIVIENDAS DISPONIBLES',title:supply>.05?'La oferta duraría más':supply<-.05?'La oferta duraría menos':'Oferta similar',text:supplyMessage,facts:[badge('Inventario',3),badge('Meses de oferta',7)]},
+        {icon:'◷',area:'TIEMPO PARA VENDER',title:days>2?'Más tiempo para vender':days< -2?'Menos tiempo para vender':'Pocos cambios en el tiempo',text:velocityMessage,facts:[badge('Días en mercado',5),badge('Pendientes',4)]}
+      ];
+      $('insight-cards').innerHTML=cards.map(c=>`<article class="insight-card"><div class="insight-top"><span class="insight-symbol">${c.icon}</span>${c.area}</div><h3>${c.title}</h3><p>${c.text}</p><div class="insight-facts">${c.facts.join('')}</div></article>`).join('');
+      const flow=[['Precio de venta',0],['Ventas mensuales',1],['Inventario',3],['Meses de oferta',7]];
+      $('relationship-flow').innerHTML=flow.map(([name,i])=>`<div class="flow-node ${direction(i)}"><small>${name}</small><strong>${beforeAfter(i)}</strong></div>`).join('');
+      const proof=[
+        {name:'Para quien vende',value:supply>.05?'Más competencia':supply<-.05?'Menos competencia':'Oferta parecida',text:supply>.05?'Habría más viviendas disponibles en relación con las ventas. Podría ser necesario esperar más para vender.':supply<-.05?'Habría menos viviendas disponibles en relación con las ventas.':'No se aprecia un cambio grande en la oferta.',detail:beforeAfter(7)+' meses de oferta'},
+        {name:'Para quien compra',value:stock>0?'Más opciones':stock<0?'Menos opciones':'Opciones similares',text:stock>0?'Habría más viviendas para elegir. Eso no garantiza precios más bajos.':stock<0?'Habría menos viviendas disponibles para elegir.':'El número de viviendas disponibles cambia poco.',detail:beforeAfter(3)+' viviendas'},
+        {name:'Actividad del mercado',value:sold<-.5?'Se vendería menos':sold>.5?'Se vendería más':'Ventas similares',text:sold<-.5?'En el escenario se cerrarían menos ventas cada mes.':sold>.5?'En el escenario se cerrarían más ventas cada mes.':'Las ventas mensuales se mantienen cerca del valor inicial.',detail:beforeAfter(1)+' ventas al mes'},
+        {name:'Rapidez de venta',value:days>2?'Más lenta':days< -2?'Más rápida':'Sin cambios claros',text:velocityMessage,detail:beforeAfter(5)}
+      ];
+      $('evidence-grid').innerHTML=proof.map(item=>`<article class="evidence-card"><small>${item.name}</small><strong>${item.value}</strong><p>${item.text}</p><span class="evidence-formula">Base → Estimado: ${item.detail}</span></article>`).join('');
+
+const short=fields.map(f=>f.label);
+      $('signal-grid').innerHTML=list.map((metric,i)=>`<div class="signal-tile ${direction(i)}"><span>${short[i]}</span><small>Base: ${metric[3](metric[1])}</small><strong>Estimado: ${metric[3](metric[2])}</strong></div>`).join('');
+      const state=i=>direction(i)==='up'?'Sube':direction(i)==='down'?'Baja':'Se mantiene';
+      const summaryGroups=[
+        {title:'Precios y negociación',indices:[0,6,8,9,10,11,13],text:price>0&&sold<0?'Los precios subirían mientras se venderían menos viviendas. Las condiciones de negociación podrían hacerse más difíciles para los vendedores.':price<0&&sold>0?'Los precios bajarían y se venderían más viviendas. Eso podría facilitar que compradores y vendedores lleguen a acuerdos.':price>0?'Los precios de venta subirían. Las demás señales muestran si ese aumento viene acompañado de movimiento en el mercado.':price<0?'Los precios de venta bajarían. Las demás señales ayudan a interpretar si el mercado gana actividad.':'El precio de venta no cambia; las señales de negociación muestran cómo evolucionaría el resto del escenario.'},
+        {title:'Actividad de compraventa',indices:[1,2,4],text:sold>0&&pending>0?'Aumentarían tanto las ventas cerradas como las pendientes: habría más movimiento comercial.':sold<0&&pending<0?'Bajarían las ventas cerradas y las pendientes: habría menos movimiento comercial.':sold>0?'Se cerrarían más ventas, aunque las operaciones pendientes no necesariamente seguirían el mismo ritmo.':sold<0?'Se cerrarían menos ventas; conviene observar si las pendientes anticipan una recuperación.':'Las ventas cerradas cambiarían poco; los nuevos listados y las pendientes completan la lectura de la actividad.'},
+        {title:'Oferta y disponibilidad',indices:[3,7,12],text:stock>0&&supply>0?'Habría más viviendas disponibles y alcanzarían para más meses de ventas. Los compradores podrían tener más opciones.':stock<0&&supply<0?'Habría menos viviendas disponibles y menos meses de oferta. La competencia entre compradores podría aumentar.':supply>0?'La oferta duraría más al ritmo de ventas previsto, aunque el inventario no aumente necesariamente.':supply<0?'La oferta duraría menos al ritmo de ventas previsto.':'El inventario disponible y los meses de oferta se mantienen similares.'},
+        {title:'Tiempo y velocidad',indices:[5],text:days>2?'Las propiedades tardarían más tiempo en venderse. Es una señal de un mercado potencialmente más lento.':days< -2?'Las propiedades tardarían menos tiempo en venderse. Es una señal de mayor rapidez.':'El tiempo para vender cambiaría poco; las viviendas con más de 60 días en inventario ayudan a completar esta lectura.'}
+      ];
+      $('summary-groups').innerHTML=summaryGroups.map(g=>`<article class="summary-group"><h4>${g.title}</h4><p>${g.text}</p><div class="summary-signals">${g.indices.map(i=>`<span class="${direction(i)}">${short[i]}: ${state(i).toLowerCase()}</span>`).join('')}</div></article>`).join('');
+      const allFlat=list.every((_,i)=>direction(i)==='flat');
+      let conclusion='Las variables permanecen similares a las iniciales. No se observa una variación importante en este escenario simulado.';
+      if(!allFlat){
+        if(price>0&&sold<0&&supply>0)conclusion='En conjunto, las viviendas serían más caras, se venderían menos al mes y habría más meses de oferta. Para un vendedor, esto podría significar más espera y más competencia.';
+        else if(price<0&&sold>0&&supply<0)conclusion='En conjunto, los precios bajarían, las ventas subirían y la oferta duraría menos. El mercado podría moverse con mayor rapidez.';
+        else if(sold<0&&stock>0)conclusion='En conjunto, se venderían menos viviendas mientras habría más disponibles. Podría aumentar la capacidad de elección de los compradores.';
+        else if(sold>0&&stock<0)conclusion='En conjunto, se venderían más viviendas mientras habría menos disponibles. Los compradores podrían encontrar más competencia.';
+        else conclusion=`En conjunto, el precio de venta ${state(0).toLowerCase()}, las ventas ${state(1).toLowerCase()} y los meses de oferta ${state(7).toLowerCase()}. Los demás indicadores ayudan a entender si estas señales apuntan en la misma dirección o se compensan.`;
+      }
+      $('summary-conclusion-text').textContent=conclusion+' Esta es una interpretación del escenario simulado, no una predicción garantizada.';
+    }
+    function renderMetrics(d){
+      $('metric-grid').innerHTML=metricsFor(d).map(([name,base,after,format])=>{
+        const change=base?100*(after/base-1):0;
+        return `<div class="metric"><strong>${name}</strong><span>${format(after)}</span><small>${Math.abs(change)<.005?'Sin cambio':fmtPct(change)+' frente a base'}</small></div>`;
+      }).join('');
+    }
+
+controls.forEach(k=>{
+ $(k).min=k==='days'?0.1:1;
+ $(k).step=k==='days'?0.1:1;
+ $(k).oninput=()=>request();
+ $('slide-'+k).oninput=()=>{$(k).value=$('slide-'+k).value;request()};
+});
+$('city').onchange=()=>request(true);
+$('horizon').onchange=()=>request();
+$('reset').onclick=()=>request(true);
+$('trend-variable').replaceChildren(...fields.map(f=>new Option(f.label,f.key)));
+$('trend-variable').onchange=()=>{if(rows.length)trendChart(values())};
+    function switchTab(name){
+      document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+      document.querySelectorAll('.dashboard-panel').forEach(p=>p.classList.toggle('hidden',name!=='general'));
+      $('interpret-panel').classList.toggle('active',name==='interpret');
+      $('indicators-panel').classList.toggle('active',name==='indicators');
+      $('relations-panel').classList.toggle('active',name==='relations');
+      if(name==='general'&&rows.length)trendChart(values());
+    }
+    document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>switchTab(button.dataset.tab)));
+    $('analyze').addEventListener('click',()=>switchTab('interpret'));
+request(true);
+  </script>
+</body>
+</html>

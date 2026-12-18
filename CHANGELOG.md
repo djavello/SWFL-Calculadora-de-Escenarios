@@ -2,6 +2,12 @@
 
 This record follows the supplied stage labels. No release dates or version tags are inferred. Independent documentation for Stages 1–6 was unavailable. The simulator filename identifies a dependency without establishing a development history.
 
+## [Local dashboard release candidate](docs/integration/dashboard-candidate.md)
+
+- Reserved chart label margins, separated endpoints and adjusted vertical ticks to the displayed precision.
+- Identified first-month controls and closing-month KPI cards. Removed mockup messages and checked interpretation signals against the closing comparison.
+- Chrome matched 34,020 Python values exactly in 243 local cases. All 168 chart layout checks passed. No change to model formulas or public v14.
+
 ## PB06 statistical review
 
 2026-12-17 UTC · Analyst approved retaining v3 unchanged for Port Charlotte, Share Sold Above List.
