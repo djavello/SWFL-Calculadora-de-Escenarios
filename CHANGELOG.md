@@ -2,6 +2,14 @@
 
 This record follows the supplied stage labels. No release dates or version tags are inferred. Independent documentation for Stages 1–6 was unavailable. The simulator filename identifies a dependency without establishing a development history.
 
+## PB06 statistical review
+
+2026-12-17 UTC · Analyst approved retaining v3 unchanged for Port Charlotte, Share Sold Above List.
+
+- Across 15 common expanding-window origins and 4–6 month horizons, pooled MAE / RMSE in percentage points were 3.2179 / 3.9292 for λ = 0.1 and 3.2628 / 3.6874 for λ = 10. Both paired block-bootstrap difference intervals included zero. Scores use rolling observations, with overlapping targets and no independent monthly ground truth.
+- The tested scenario-minus-baseline response changed by at most 0.01 percentage point at display precision. The evidence does not justify replacement.
+- Statistical scope closed. The historical reduced export, intermediate JSON, workbook conversion and original penalty decision remain undocumented. Remote processing and publication rights remain separate, unresolved gates. No underlying observations or workbooks are included.
+
 ## 2026-12-17 UTC · [PB05 synthetic numerical comparison](docs/integration/pb05-parity.md)
 
 - Compared 34,020 values per pass across 243 cases through the private Worker. Six modified prices differed by one ULP. All fields agreed at mapped display precision.

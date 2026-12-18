@@ -8,7 +8,7 @@ This is the working queue for the analyst. The proposed order puts privacy remed
 
 | Order / ID | Outcome and next action | Status | Dependency | Acceptance · evidence |
 | --- | --- | --- | --- | --- |
-| 1 · PB06 | Recover the authorized CSV and export procedure, or document which lineage steps remain unknown. | Pending evidence | Source availability | AC11 · E01–E02 |
+| 1 · Integration | Verify the original dashboard against Stage 8 privately. Keep v3 local pending remote processing authorization. | In progress | PB05 and PB06 | Private checks |
 | 2 · PB07 | Seek dated early-stage records and review notes. Update chronology only where supported. | Pending evidence | Source availability | AC12 · E06 |
 
 PB04 verified synthetic transport. PB05 verified synthetic numerical agreement at display precision. Public UI parity and real-data use remain outside this scope.
@@ -20,6 +20,7 @@ PB04 verified synthetic transport. PB05 verified synthetic numerical agreement a
 | PB16 | Removed the static dataset in v14 and checked cached and fresh responses | AC16 · E11 |
 | PB04 | [Verified the private Worker and Python pilot](../integration/sites-render.md) across 243 authorized synthetic cases and two denial controls | AC06 · E14 |
 | PB05 | [Compared 34,020 synthetic values](../integration/pb05-parity.md). Six one-ULP differences, zero display-precision mismatches | AC07 · E15 |
+| PB06 | Statistical review closed by analyst approval. Retain original v3 for Port Charlotte (consistent with λ = 0.1). [Decision and limits](../../CHANGELOG.md#pb06-statistical-review) | AC11 · E01–E02 |
 | PB17 | [Tested the synthetic Render Free service](../integration/render-results.md) with authenticated requests, rejection checks, a cold wake and memory sampling | AC17 · E12, E13 |
 | PB18 | Prepared and tested the local Stage 8 HTTP adapter | AC18 · E11 |
 | PB01 | Approved management structure, eleven records and three diagrams | AC09 · E09 |
