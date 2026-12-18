@@ -1,5 +1,11 @@
 # Scenario methodology
 
+## Interpreting and validating scenarios
+
+The calculator holds explicit inputs at intervention, computes months of supply by identity and estimates the remaining responses from historical associations. Compare each simulated value with the baseline for the same month. These differences cannot identify causal effects or guarantee future outcomes.
+
+The [automated reliability protocol](docs/reliability.md) governs validation across all cities and control sets. It separates reconstructed-panel diagnostics from prefix-only temporal evaluation, adjusts for multiple testing and requires joint improvements in MAE and RMSE before replacing the original policy. The six-policy audit is closed. The [offline runner](validation/reliability/run.py) is independent of production calculations.
+
 ## Data and units
 
 The original Redfin workbook contains 288 city-period rows. Each period covers three months. Consecutive periods overlap, so summing them would double-count activity.

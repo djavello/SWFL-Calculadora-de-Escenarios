@@ -8,6 +8,7 @@ This is the working queue for the analyst. The proposed order puts privacy remed
 
 | Order / ID | Outcome and next action | Status | Dependency | Acceptance · evidence |
 | --- | --- | --- | --- | --- |
+| Closed · Statistical reliability | Retain original engine and v3. Explain historical associations in the dashboard. | Complete | Analyst approval | [Six-policy decision and automated protocol](../reliability.md) |
 | 1 · Integration | [Local candidate verified](../integration/dashboard-candidate.md). Await approval before public release. Keep v3 local until remote processing is authorized. | Awaiting review | PB05 and PB06 | Browser and Python checks |
 | 2 · PB07 | Seek dated early-stage records and review notes. Update chronology only where supported. | Pending evidence | Source availability | AC12 · E06 |
 | 3 · Future visualizations | Consider historical chart context and dynamic relationship panels. | Deferred | Data rights and design review | Separate approval |

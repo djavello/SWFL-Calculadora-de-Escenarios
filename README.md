@@ -2,6 +2,8 @@
 
 **Can a housing analyst explore a change in inventory or sales when the available observations cover overlapping three-month windows?** Scenario Lab follows that question from data reconstruction to a tested scenario calculator for nine Southwest Florida cities.
 
+**[Statistical reliability audit · closed](docs/reliability.md)** — The original engine and v3 remain in use. The dashboard compares same-month scenarios using historical associations. Simulated differences do not establish causal effects or guarantee future outcomes.
+
 The most useful result came from comparing models against a simple benchmark. Ridge regression improved on the first forecast for 8 of 14 indicators, yet beat repeating the last month for only 6. The calculator therefore asks what would change **given a user’s assumptions**. The baseline is hypothetical.
 
 ## Scientific architecture

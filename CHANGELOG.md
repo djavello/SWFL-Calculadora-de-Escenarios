@@ -2,6 +2,12 @@
 
 This record follows the supplied stage labels. No release dates or version tags are inferred. Independent documentation for Stages 1–6 was unavailable. The simulator filename identifies a dependency without establishing a development history.
 
+## [Statistical reliability audit closed](docs/reliability.md)
+
+- Retained the original scenario engine and unchanged v3 after comparing six policies.
+- Added the offline validation protocol and aggregate decision criteria. Private inputs and generated outputs remain excluded.
+- Updated Spanish dashboard interpretations to compare the same month against baseline and explain the limits of historical associations. No public application deployment.
+
 ## [Local dashboard release candidate](docs/integration/dashboard-candidate.md)
 
 - Reserved chart label margins, separated endpoints and adjusted vertical ticks to the displayed precision.

@@ -98,7 +98,7 @@
 <style>body:not([data-ready="ok"]) .left{visibility:hidden}.trend-pick select{max-width:200px}</style></head>
 <body>
   <header class="topbar">
-    <div class="brand"><div class="brandmark">SW</div><div><div class="brand-title">SWFL <span style="color:#4ee0c6">MarketLab</span></div><div class="brand-sub">Simulador inmobiliario · 9 ciudades</div></div></div>
+    <div class="brand"><div class="brandmark">SW</div><div><div class="brand-title">SWFL <span style="color:#4ee0c6">MarketLab</span></div><div class="brand-sub">Asociaciones históricas · 9 ciudades</div></div></div>
     <nav class="nav" aria-label="Secciones"><button class="active" data-tab="general">Panorama</button><button data-tab="interpret">Interpretación</button><button data-tab="indicators">14 indicadores</button><button data-tab="relations">Relaciones</button></nav>
     <div class="demo-badge">PRIVADO · PYTHON LOCAL · V3</div>
   </header>
@@ -119,18 +119,18 @@
         <div class="panel-line"><div class="panel-title">Evolución mensual</div><div class="trend-pick"><label for="trend-variable">Indicador</label><select id="trend-variable"><option value="price">Precio de venta</option><option value="sales">Viviendas vendidas</option><option value="listings">Nuevos listados</option><option value="inventory">Inventario</option><option value="pending">Ventas pendientes</option><option value="days">Días en mercado</option><option value="asking">Precio nuevos listados</option></select></div></div>
         <div class="trend-container"><svg id="trend-svg" viewBox="0 0 900 230" preserveAspectRatio="none" role="img" aria-label="Comparación mensual del escenario base y el modificado"></svg></div>
         <div class="chart-foot"><div class="legend"><span class="legend-item"><i class="swatch"></i> Escenario base</span><span class="legend-item"><i class="swatch future"></i> Valor estimado</span></div><div class="trend-summary" id="trend-summary"></div><div id="trend-range"></div></div>
-        <div class="trend-note" id="trend-note">Simulación privada de etapa 8.</div>
+        <div class="trend-note" id="trend-note">Las diferencias se muestran con la precisión de cada indicador.</div>
       </article>
       <section class="alt-panel interpret-panel" id="interpret-panel" aria-label="Interpretación dinámica del escenario">
         <div class="interpret-hero"><div><div class="eyebrow">LECTURA DEL ESCENARIO</div><h2 id="interpret-headline">Interpretación de los cambios</h2><p id="interpret-subline">Comparación al cierre del horizonte.</p></div><span class="interpret-tag">SIMULACIÓN · NO PRONÓSTICO</span></div>
         <div class="insight-cards" id="insight-cards"></div>
-        <div class="relationship-strip"><div class="interpret-section-title"><strong>Así cambiaría el mercado</strong><span>Base → En tu escenario</span></div><div class="relationship-flow" id="relationship-flow"></div></div>
-        <div class="evidence-panel"><div class="interpret-section-title"><strong>¿Qué podría significar para el mercado?</strong><span>Explicación sencilla del escenario</span></div><div class="evidence-grid" id="evidence-grid"></div><div class="evidence-context">Son posibles consecuencias del escenario simulado, no resultados observados ni predicciones garantizadas.</div></div>
-        <div class="signal-panel"><div class="interpret-section-title"><strong>Los 14 indicadores, uno por uno</strong><span>Base → Valor estimado</span></div><div class="signal-grid" id="signal-grid"></div><div class="signal-foot">Simulación privada de etapa 8.</div></div>
+        <div class="relationship-strip"><div class="interpret-section-title"><strong>Comparación con la base</strong><span>Base → En tu escenario</span></div><div class="relationship-flow" id="relationship-flow"></div></div>
+        <div class="evidence-panel"><div class="interpret-section-title"><strong>¿Qué se compara en este mes?</strong><span>Explicación sencilla del escenario</span></div><div class="evidence-grid" id="evidence-grid"></div><div class="evidence-context">Las asociaciones históricas no demuestran causa y efecto ni garantizan lo que ocurrirá.</div></div>
+        <div class="signal-panel"><div class="interpret-section-title"><strong>Los 14 indicadores, uno por uno</strong><span>Base → Valor estimado</span></div><div class="signal-grid" id="signal-grid"></div><div class="signal-foot">Las diferencias se muestran con la precisión de cada indicador.</div></div>
         <section class="final-summary" aria-label="Resumen final de los 14 indicadores"><h3>¿Qué nos dicen los 14 indicadores en conjunto?</h3><p class="final-summary-intro">Una lectura conjunta del escenario: precios, actividad, oferta y rapidez de venta. Cada indicador aparece una sola vez en su grupo.</p><div class="summary-groups" id="summary-groups"></div><div class="summary-conclusion"><strong>Conclusión del escenario</strong><p id="summary-conclusion-text"></p></div></section>
       </section>
       <div class="alt-panel" id="indicators-panel"><div class="metric-grid" id="metric-grid"></div></div>
-      <div class="alt-panel" id="relations-panel"><div class="relations"><div class="relation"><div class="num">RELACIÓN 01</div><h3>Precio ↔ Ventas</h3><p>Comparar cómo cambia el ritmo de compraventas cuando ajustas el precio de venta.</p></div><div class="relation"><div class="num">RELACIÓN 02</div><h3>Inventario ↔ Oferta</h3><p>Observar el efecto del inventario y las ventas sobre los meses de oferta.</p></div><div class="relation"><div class="num">RELACIÓN 03</div><h3>Nuevos listados ↔ Inventario</h3><p>Identificar escenarios de mayor o menor disponibilidad de viviendas.</p></div><div class="relation"><div class="num">RELACIÓN 04</div><h3>Pendientes ↔ Mercado</h3><p>Analizar cambios simultáneos en actividad, precios y velocidad de venta.</p></div></div></div>
+      <div class="alt-panel" id="relations-panel"><div class="relations"><div class="relation"><div class="num">RELACIÓN 01</div><h3>Precio ↔ Ventas</h3><p>Compara precio y ventas del mismo mes. Una asociación no demuestra que uno cause el otro.</p></div><div class="relation"><div class="num">RELACIÓN 02</div><h3>Inventario ↔ Oferta</h3><p>Los meses de oferta se calculan con el inventario y las ventas recientes.</p></div><div class="relation"><div class="num">RELACIÓN 03</div><h3>Nuevos listados ↔ Inventario</h3><p>Identificar escenarios de mayor o menor disponibilidad de viviendas.</p></div><div class="relation"><div class="num">RELACIÓN 04</div><h3>Pendientes ↔ Mercado</h3><p>Analizar cambios simultáneos en actividad, precios y velocidad de venta.</p></div></div></div>
     </section>
 
     <aside class="right" aria-label="Panel derecho de variables del escenario">
@@ -400,58 +400,39 @@ $('trend-note').textContent='Base y escenario mensual · Motor Python · Último
       const direction=i=>delta(i)>0?'up':delta(i)<0?'down':'flat';
       const beforeAfter=i=>`${list[i][3](list[i][1])} → ${list[i][3](list[i][2])}`;
       const badge=(name,i)=>`<span class="insight-fact ${direction(i)}">${name}: ${beforeAfter(i)}</span>`;
-      const price=delta(0),sold=delta(1),stock=delta(3),supply=delta(7),pending=delta(4),days=delta(5);
-      const changed=controls.filter(c=>Math.abs(d.x[c])>.000001).length;
-      let headline='Sin cambios al cierre del escenario';
-      if(list.some((_,i)=>direction(i)!=="flat")){
-        if(price>0&&sold<0)headline='Precio más alto y menos ventas: podría costar más vender';
-        else if(price<0&&sold>0)headline='Precio más bajo y más ventas: el mercado podría moverse más';
-        else if(stock>0&&supply>0)headline='Más viviendas disponibles: podría aumentar la competencia';
-        else if(sold>0&&pending>0)headline='Más ventas y pendientes: mayor movimiento del mercado';
-        else headline='El escenario difiere de la base al cierre';
-      }
-      $('interpret-headline').textContent=headline;
-      $('interpret-subline').textContent=(d.city==='all'?'9 ciudades del SWFL':d.city)+' · '+changed+' de 7 variables ajustadas · '+$('horizon').value+' meses · Cambio desde '+shortMonth(interventionDate())+'.';
-      const priceMessage=price>0&&sold<0?'El precio mediano de venta sería mayor, mientras se venderían menos al mes. Podría ser más difícil encontrar comprador.':price<0&&sold>0?'Con precios más bajos y más ventas, el mercado podría encontrar compradores más rápidamente.':price>0?'Las viviendas tendrían un precio de venta mayor en este escenario.':price<0?'El precio de venta sería menor en este escenario.':'El precio se mantiene; la actividad depende de los otros cambios.';
-      const supplyMessage=supply>.05?'Al ritmo de ventas mostrado, harían falta más meses para vender un inventario equivalente.':supply<-.05?'Al ritmo de ventas mostrado, harían falta menos meses para vender un inventario equivalente.':'El inventario y las ventas dejan un tiempo de oferta similar al inicial.';
-      const velocityMessage=days>2?'Las viviendas permanecerían más días anunciadas antes de venderse.':days< -2?'Las viviendas permanecerían menos días anunciadas antes de venderse.':'Los días en mercado cambian poco. No se aprecia un cambio claro en la rapidez de venta.';
-      const priceHeading=price>0&&sold<0?'Precio arriba, ventas abajo':price<0&&sold>0?'Precio abajo, ventas arriba':price>0?'El precio sube':price<0?'El precio baja':'Precio sin cambio';
+      const state=i=>({up:'por encima de la base',down:'por debajo de la base',flat:'igual que en la base'})[direction(i)];
+      const compare=i=>fields[i].label+' · '+state(i);
+      const pair=(i,j)=>compare(i)+'. '+compare(j)+'.';
+      const count=list.filter((_,i)=>direction(i)!=='flat').length;
+      $('interpret-headline').textContent=count ? count+' de 14 indicadores con diferencias frente a la base' : 'Sin diferencias visibles frente a la base';
+      $('interpret-subline').textContent=d.city+' · '+period(rows.at(-1))+' · Simulación multivariable basada en asociaciones históricas.';
       const cards=[
-        {icon:'$',area:'PRECIO Y VENTAS',title:priceHeading,text:priceMessage,facts:[badge('Precio',0),badge('Ventas al mes',1)]},
-        {icon:'⌂',area:'VIVIENDAS DISPONIBLES',title:supply>.05?'La oferta duraría más':supply<-.05?'La oferta duraría menos':'Oferta similar',text:supplyMessage,facts:[badge('Inventario',3),badge('Meses de oferta',7)]},
-        {icon:'◷',area:'TIEMPO PARA VENDER',title:days>2?'Más tiempo para vender':days< -2?'Menos tiempo para vender':'Pocos cambios en el tiempo',text:velocityMessage,facts:[badge('Días en mercado',5),badge('Pendientes',4)]}
+        {icon:'$',area:'PRECIO Y VENTAS',title:'Precio mediano',text:pair(0,1),facts:[badge('Precio',0),badge('Ventas al mes',1)]},
+        {icon:'⌂',area:'VIVIENDAS DISPONIBLES',title:'Oferta simulada',text:pair(3,7),facts:[badge('Inventario',3),badge('Meses de oferta',7)]},
+        {icon:'◷',area:'TIEMPO PARA VENDER',title:'Días y operaciones pendientes',text:pair(5,4),facts:[badge('Días en mercado',5),badge('Pendientes',4)]}
       ];
       $('insight-cards').innerHTML=cards.map(c=>`<article class="insight-card"><div class="insight-top"><span class="insight-symbol">${c.icon}</span>${c.area}</div><h3>${c.title}</h3><p>${c.text}</p><div class="insight-facts">${c.facts.join('')}</div></article>`).join('');
       const flow=[['Precio de venta',0],['Ventas mensuales',1],['Inventario',3],['Meses de oferta',7]];
       $('relationship-flow').innerHTML=flow.map(([name,i])=>`<div class="flow-node ${direction(i)}"><small>${name}</small><strong>${beforeAfter(i)}</strong></div>`).join('');
       const proof=[
-        {name:'Para quien vende',value:supply>.05?'Más competencia':supply<-.05?'Menos competencia':'Oferta parecida',text:supply>.05?'Habría más viviendas disponibles en relación con las ventas. Podría ser necesario esperar más para vender.':supply<-.05?'Habría menos viviendas disponibles en relación con las ventas.':'No se aprecia un cambio grande en la oferta.',detail:beforeAfter(7)+' meses de oferta'},
-        {name:'Para quien compra',value:stock>0?'Más opciones':stock<0?'Menos opciones':'Opciones similares',text:stock>0?'Habría más viviendas para elegir. Eso no garantiza precios más bajos.':stock<0?'Habría menos viviendas disponibles para elegir.':'El número de viviendas disponibles cambia poco.',detail:beforeAfter(3)+' viviendas'},
-        {name:'Actividad del mercado',value:sold<-.5?'Se vendería menos':sold>.5?'Se vendería más':'Ventas similares',text:sold<-.5?'En el escenario se cerrarían menos ventas cada mes.':sold>.5?'En el escenario se cerrarían más ventas cada mes.':'Las ventas mensuales se mantienen cerca del valor inicial.',detail:beforeAfter(1)+' ventas al mes'},
-        {name:'Rapidez de venta',value:days>2?'Más lenta':days< -2?'Más rápida':'Sin cambios claros',text:velocityMessage,detail:beforeAfter(5)}
-      ];
+        [7,'Oferta','Meses de oferta según inventario y ventas recientes.'],
+        [3,'Disponibilidad','Viviendas disponibles en el mes comparado.'],
+        [1,'Actividad','Viviendas vendidas en el mes comparado.'],
+        [5,'Tiempo en el mercado','Mediana de días en el mercado.']
+      ].map(([i,name,text])=>({name,text,value:state(i),detail:beforeAfter(i)}));
       $('evidence-grid').innerHTML=proof.map(item=>`<article class="evidence-card"><small>${item.name}</small><strong>${item.value}</strong><p>${item.text}</p><span class="evidence-formula">Base → Estimado: ${item.detail}</span></article>`).join('');
 
 const short=fields.map(f=>f.label);
       $('signal-grid').innerHTML=list.map((metric,i)=>`<div class="signal-tile ${direction(i)}"><span>${short[i]}</span><small>Base: ${metric[3](metric[1])}</small><strong>Estimado: ${metric[3](metric[2])}</strong></div>`).join('');
-      const state=i=>direction(i)==='up'?'Sube':direction(i)==='down'?'Baja':'Se mantiene';
       const summaryGroups=[
-        {title:'Precios y negociación',indices:[0,6,8,9,10,11,13],text:price>0&&sold<0?'Los precios subirían mientras se venderían menos viviendas. Las condiciones de negociación podrían hacerse más difíciles para los vendedores.':price<0&&sold>0?'Los precios bajarían y se venderían más viviendas. Eso podría facilitar que compradores y vendedores lleguen a acuerdos.':price>0?'Los precios de venta subirían. Las demás señales muestran si ese aumento viene acompañado de movimiento en el mercado.':price<0?'Los precios de venta bajarían. Las demás señales ayudan a interpretar si el mercado gana actividad.':'El precio de venta no cambia; las señales de negociación muestran cómo evolucionaría el resto del escenario.'},
-        {title:'Actividad de compraventa',indices:[1,2,4],text:sold>0&&pending>0?'Aumentarían tanto las ventas cerradas como las pendientes: habría más movimiento comercial.':sold<0&&pending<0?'Bajarían las ventas cerradas y las pendientes: habría menos movimiento comercial.':sold>0?'Se cerrarían más ventas, aunque las operaciones pendientes no necesariamente seguirían el mismo ritmo.':sold<0?'Se cerrarían menos ventas; conviene observar si las pendientes anticipan una recuperación.':'Las ventas cerradas cambiarían poco; los nuevos listados y las pendientes completan la lectura de la actividad.'},
-        {title:'Oferta y disponibilidad',indices:[3,7,12],text:stock>0&&supply>0?'Habría más viviendas disponibles y alcanzarían para más meses de ventas. Los compradores podrían tener más opciones.':stock<0&&supply<0?'Habría menos viviendas disponibles y menos meses de oferta. La competencia entre compradores podría aumentar.':supply>0?'La oferta duraría más al ritmo de ventas previsto, aunque el inventario no aumente necesariamente.':supply<0?'La oferta duraría menos al ritmo de ventas previsto.':'El inventario disponible y los meses de oferta se mantienen similares.'},
-        {title:'Tiempo y velocidad',indices:[5],text:days>2?'Las propiedades tardarían más tiempo en venderse. Es una señal de un mercado potencialmente más lento.':days< -2?'Las propiedades tardarían menos tiempo en venderse. Es una señal de mayor rapidez.':'El tiempo para vender cambiaría poco; las viviendas con más de 60 días en inventario ayudan a completar esta lectura.'}
-      ];
+        {title:'Precios y listados',indices:[0,6,8,9,10,11,13]},
+        {title:'Actividad de compraventa',indices:[1,2,4]},
+        {title:'Oferta y disponibilidad',indices:[3,7,12]},
+        {title:'Tiempo en el mercado',indices:[5]}
+      ].map(g=>({...g,text:g.indices.filter(i=>direction(i)!=='flat').length+' de '+g.indices.length+' con diferencias visibles.'}));
       $('summary-groups').innerHTML=summaryGroups.map(g=>`<article class="summary-group"><h4>${g.title}</h4><p>${g.text}</p><div class="summary-signals">${g.indices.map(i=>`<span class="${direction(i)}">${short[i]}: ${state(i).toLowerCase()}</span>`).join('')}</div></article>`).join('');
       const allFlat=list.every((_,i)=>direction(i)==='flat');
-      let conclusion='Las variables permanecen similares a las iniciales. No se observa una variación importante en este escenario simulado.';
-      if(!allFlat){
-        if(price>0&&sold<0&&supply>0)conclusion='En conjunto, las viviendas serían más caras, se venderían menos al mes y habría más meses de oferta. Para un vendedor, esto podría significar más espera y más competencia.';
-        else if(price<0&&sold>0&&supply<0)conclusion='En conjunto, los precios bajarían, las ventas subirían y la oferta duraría menos. El mercado podría moverse con mayor rapidez.';
-        else if(sold<0&&stock>0)conclusion='En conjunto, se venderían menos viviendas mientras habría más disponibles. Podría aumentar la capacidad de elección de los compradores.';
-        else if(sold>0&&stock<0)conclusion='En conjunto, se venderían más viviendas mientras habría menos disponibles. Los compradores podrían encontrar más competencia.';
-        else conclusion=`En conjunto, el precio de venta ${state(0).toLowerCase()}, las ventas ${state(1).toLowerCase()} y los meses de oferta ${state(7).toLowerCase()}. Los demás indicadores ayudan a entender si estas señales apuntan en la misma dirección o se compensan.`;
-      }
-      $('summary-conclusion-text').textContent=conclusion+' Esta es una interpretación del escenario simulado, no una predicción garantizada.';
+      $('summary-conclusion-text').textContent='En '+period(rows.at(-1))+', '+list.filter((_,i)=>direction(i)==='up').length+' indicadores por encima de la base, '+list.filter((_,i)=>direction(i)==='down').length+' por debajo y '+(14-count)+' sin diferencia visible. La simulación no demuestra causalidad ni garantiza resultados futuros.';
     }
     function renderMetrics(d){
       $('metric-grid').innerHTML=metricsFor(d).map(([name,base,after,format])=>{
