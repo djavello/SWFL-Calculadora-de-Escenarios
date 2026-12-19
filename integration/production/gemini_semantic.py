@@ -245,6 +245,9 @@ def _cached(i,d,dashboard,*,lookup=False):
         if res.status!=200:
             error=out.get('error',{})
             details=error.get('details',[])
+            for marker in ('API key not valid','location is not supported','not found','permission','quota','blocked','invalid argument','expired','API_KEY_INVALID','API_KEY_SERVICE_BLOCKED','RESOURCE_EXHAUSTED','SERVICE_DISABLED','INVALID_ARGUMENT'):
+                if marker.lower() in str(error).lower():
+                    print('Provider category',marker,flush=True)
             for item in details:
                 for v in item.get('violations',[]):
                     print('Quota',re.sub('[^A-Za-z0-9_-]','',v.get('quotaId',''))[:100])

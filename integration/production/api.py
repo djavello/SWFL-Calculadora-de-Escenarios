@@ -98,7 +98,11 @@ def generate(d):
     global active,failed
     try:
         _cached('dashboard',d,True)
-    except Exception:
+    except Exception as exc:
+        reason=str(exc) if isinstance(exc,RuntimeError) and str(exc) in {
+            'HTTP 400','HTTP 401','HTTP 403','HTTP 404','HTTP 429','HTTP 500','HTTP 503',
+            'Free only','Model mismatch','Rate limit','Pilot budget'} else type(exc).__name__
+        print('Insights unavailable',reason,flush=True)
         failed=d
     finally:
         active=None
@@ -127,7 +131,9 @@ def insights(data:DatedScenario, tasks:BackgroundTasks, request:Request):
 
         if d==active:return JSONResponse({"pending":True},202)
         if lookup:
-            if d==failed:raise HTTPException(503,'Unavailable')
+            if d==failed:
+                failed=None
+                raise HTTPException(503,'Unavailable')
             return dict(missing=True)
         if not lock.acquire(blocking=False):raise HTTPException(409,'Busy')
         active=d
