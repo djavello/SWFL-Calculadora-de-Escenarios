@@ -69,8 +69,9 @@ def _snapshot(city, horizon, edits, *, seed=17):
     return _series(engine,city,horizon,edits,START)
 
 
-def _series(engine,city,horizon,edits,start):
-    if city not in {f"Test{i}" for i in range(9)} or set(engine.data)!={f"Test{i}, FL" for i in range(9)}:
+def _series(engine,city,horizon,edits,start,*,verified=None):
+    allowed=verified if verified is not None else {f"Test{i}" for i in range(9)}
+    if city not in allowed or set(engine.data)!={c+", FL" for c in allowed}:
         raise ValueError("Synthetic cities only")
     cut=min(START,start)
     months = [add_month(start, t) for t in range(horizon + 1)]
@@ -106,7 +107,7 @@ def _series(engine,city,horizon,edits,start):
             without_gap={k: [delta(s, other["escenario"][key], f.decimals)
                              for s, other in zip(scenario, alt)]
                          for k, alt in omitted.items() if k != f.key})
-    return dict(source="fixture-17/synthetic-only", city=city, months=months,
+    return dict(source="verified-v3" if verified else "fixture-17/synthetic-only", city=city, months=months,
                 edits=edits, series=data, history=history(engine.data[city + ", FL"],cut),
                 history_end=cut, changes=sum(m<=cut for m in engine.data[city+', FL'])-1, audited=False,
                 persistence=engine.persistence,

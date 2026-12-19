@@ -2,7 +2,8 @@
 from fastapi import HTTPException, BackgroundTasks
 from pydantic import BaseModel, ConfigDict, Field
 from threading import Lock
-from integration.render_pilot import app, audit
+from .service import app, audit, REAL
+import os
 from swfl_forecasting_etapa7 import add_month
 from .evidence import _series
 from .gemini_semantic import _cached
@@ -38,7 +39,7 @@ class DatedScenario(BaseModel):
     edits: dict[str, int | float] = Field(default_factory=dict, max_length=7)
     start: str
 
-cities=tuple(f"Test{i}" for i in range(9))
+
 last='2026-10'
 starts=tuple(add_month(last,i) for i in range(-3,6))
 
@@ -72,7 +73,7 @@ def entry(row):
 
 @app.post('/projection')
 def projection(data:DatedScenario):
-    if data.start not in starts or data.horizon not in HORIZONS or data.city not in cities:
+    if data.start not in starts or data.horizon not in HORIZONS or data.city not in app.state.cities:
         raise HTTPException(422,'Unsupported window')
     engine=build(data.start)
     try:
@@ -113,13 +114,15 @@ from fastapi.responses import JSONResponse
 @app.post('/insights')
 def insights(data:DatedScenario, tasks:BackgroundTasks, request:Request):
     global active,failed
+    if REAL and os.getenv('SWFL_GEMINI_AUTHORIZED')!='verified-v3':
+        raise HTTPException(503,'External processing disabled')
     lookup=request.headers.get("x-cache-only")=="1"
-    if (data.city not in {f"Test{i}" for i in range(9)} or
+    if (data.city not in app.state.cities or
         data.start not in starts or data.horizon not in HORIZONS):
-        raise HTTPException(422,'Synthetic scenarios only')
+        raise HTTPException(422,'Unsupported input')
     try:
         input_map(data.edits)
-        d=_series(build(data.start),data.city,0,data.edits,data.start)
+        d=_series(build(data.start),data.city,0,data.edits,data.start,verified=app.state.cities if REAL else None)
         keys=set(data.edits) or {'price','sales'}
         d['history']={k:v for k,v in d['history'].items() if keys.intersection(k.split(':')[1:])
             or k in {'h:sales:pending','h:listings:inventory','h:inventory:days','h:price:sqft'}}

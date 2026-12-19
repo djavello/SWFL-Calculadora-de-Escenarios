@@ -92,7 +92,7 @@ def month_body(d):
         sel['required'].append(name)
     source=dict(mes=d['months'][0],ajustes=sorted(d['edits']),filas=rows,
                 pares={k:pairs[k] for k in candidates})
-    return canonical(dict(systemInstruction={'parts':[{'text':DASH_PROMPT}]},
+    return canonical(dict(systemInstruction={'parts':[{'text':DASH_PROMPT.replace('sintéticos','inmobiliarios') if d['source']=='verified-v3' else DASH_PROMPT}]},
         contents=[{'role':'user','parts':[{'text':canonical(source)}]}],
         generationConfig=dict(responseMimeType='application/json',responseJsonSchema=schema,
         maxOutputTokens=1300,thinkingConfig={'thinkingLevel':'LOW'}))).encode()
