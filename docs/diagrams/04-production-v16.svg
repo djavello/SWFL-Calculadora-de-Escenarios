@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 492" role="img"><title>Scenario Lab v16 production flow</title>
+<rect x="16" y="10" width="568" height="52" rx="5" fill="#f5f9fb" stroke="#425B71"/><text x="300" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#17344c">Scenario selection · 9 cities · 7 controls</text>
+<path d="M300 62v26m-5 -6l5 6 5 -6" fill="none" stroke="#425B71" stroke-width="1.6"/>
+<rect x="16" y="94" width="568" height="52" rx="5" fill="#f5f9fb" stroke="#425B71"/><text x="300" y="126" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#17344c">Sites Worker · same-origin request</text>
+<path d="M300 146v26m-5 -6l5 6 5 -6" fill="none" stroke="#425B71" stroke-width="1.6"/>
+<rect x="16" y="178" width="568" height="52" rx="5" fill="#f5f9fb" stroke="#425B71"/><text x="300" y="210" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#17344c">Render Free · authenticated FastAPI</text>
+<path d="M300 230v26m-5 -6l5 6 5 -6" fill="none" stroke="#425B71" stroke-width="1.6"/>
+<rect x="16" y="262" width="568" height="52" rx="5" fill="#f5f9fb" stroke="#425B71"/><text x="300" y="294" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#17344c">Python · private v3 · baseline and scenario</text>
+<path d="M300 314v26m-5 -6l5 6 5 -6" fill="none" stroke="#425B71" stroke-width="1.6"/>
+<rect x="16" y="346" width="568" height="52" rx="5" fill="#f5f9fb" stroke="#425B71"/><text x="300" y="378" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#17344c">14 indicators · monthly paths · price bounds</text>
+<path d="M300 398v26m-5 -6l5 6 5 -6" fill="none" stroke="#425B71" stroke-width="1.6"/>
+<rect x="16" y="430" width="568" height="52" rx="5" fill="#f5f9fb" stroke="#425B71"/><text x="300" y="462" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#17344c">Dashboard · comparison and interpretation</text>
+</svg>

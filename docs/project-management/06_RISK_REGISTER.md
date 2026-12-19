@@ -1,5 +1,11 @@
 # Risk Register
 
+## [Release 16 · E16](../integration/release-v16.md)
+
+The server revision check initially blocked deployment and was updated to 94fc221. Retain the pin and verify it on releases. Residual risks include free-tier cold starts, uneven forecast accuracy across cities and external data handling. Keep real-data generation disabled.
+
+## Earlier evidence
+
 [Scenario Lab · Project Management](README.md) / [Evidence register](README.md#evidence-register) · Retrospective assessment · Current response plan
 
 ## Risk register and known issues

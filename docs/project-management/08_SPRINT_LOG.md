@@ -1,5 +1,11 @@
 # Sprint Log
 
+## [Release 16 · E16](../integration/release-v16.md)
+
+Recorded retrospectively as a release event. The analyst approved the comparison behavior and publication. No sprint number, velocity, start date or hours are inferred.
+
+## Earlier evidence
+
 [Scenario Lab · Project Management](README.md) / [Evidence register](README.md#evidence-register) · Retrospective coverage review · Prospective recording protocol
 
 ## Historical coverage

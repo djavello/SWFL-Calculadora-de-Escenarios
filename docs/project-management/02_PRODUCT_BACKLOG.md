@@ -4,18 +4,18 @@
 
 ## Current order
 
-This is the working queue for the analyst. The proposed order puts privacy remediation and field verification ahead of any claim that the web interface reproduces Python results. No item has a committed date, effort estimate or sprint assignment.
+The public calculator is operational. The remaining runtime check is conditional on free quota. Historical evidence gaps do not reopen completed work.
 
 | Order / ID | Outcome and next action | Status | Dependency | Acceptance · evidence |
 | --- | --- | --- | --- | --- |
-| Closed · Statistical reliability | Retain original engine and v3. Explain historical associations in the dashboard. | Complete | Analyst approval | [Six-policy decision and automated protocol](../reliability.md) |
-| 1 · Integration | [Local candidate verified](../integration/dashboard-candidate.md). Await approval before public release. Keep v3 local until remote processing is authorized. | Awaiting review | PB05 and PB06 | Browser and Python checks |
+| Release 16 | Publish the integrated calculator and confirm both comparison modes | Complete | PB04–PB06 | [E16](../integration/release-v16.md) |
+| 1 · Relationships | Test Gemini Flash with synthetic inputs only. Check support for claims, latency, cache reuse and fallback. | Pending | Free quota, no billing | Record actual responses and validation. Real inputs require separate permission. |
 | 2 · PB07 | Seek dated early-stage records and review notes. Update chronology only where supported. | Pending evidence | Source availability | AC12 · E06 |
-| 3 · Future visualizations | Consider historical chart context and dynamic relationship panels. | Deferred | Data rights and design review | Separate approval |
+| 3 · Future visualizations | Further visualization changes are outside v16. | Deferred | Data rights and design review | Separate approval |
 | 4 · Future indicators | Evaluate proposed additions beyond the current fourteen only after a model and contract review. | Deferred | Methodology and source evidence | Separate approval |
 | 5 · Future functionality | Assess other intervention dates and a regional aggregate only if supported by the engine. | Deferred | Model support and validation | Separate approval |
 
-PB04 verified synthetic transport. PB05 verified synthetic numerical agreement at display precision. The release candidate was tested locally. Public v14 remains separate.
+PB04 verified synthetic transport. PB05 verified synthetic numerical agreement at display precision. The public deployment supersedes the v14 checkpoint. See E16.
 
 ## Completed evidence baseline
 
@@ -29,7 +29,7 @@ PB04 verified synthetic transport. PB05 verified synthetic numerical agreement a
 | PB18 | Prepared and tested the local Stage 8 HTTP adapter | AC18 · E11 |
 | PB01 | Approved management structure, eleven records and three diagrams | AC09 · E09 |
 | PB02 | Reviewed dashboard diagrams, editable sources and illustrative screenshot for publication | AC08 · E08 |
-| PB03 | Mapped all 14 outputs and seven edits locally. No live wiring. | AC05 · E10 |
+| PB03 | Mapped all 14 outputs and seven edits locally. Live wiring followed in E16. | AC05 · E10 |
 | PB08 | Screened this documentation change set for restricted material. Repeat for every release. | AC10 · R05 |
 | PB09 | Checked the three rolling flow series | AC01 · E02 |
 | PB10 | Reproduced forecast and Ridge comparisons | AC02 · E04 |

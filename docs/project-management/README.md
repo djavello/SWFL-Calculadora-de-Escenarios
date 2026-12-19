@@ -1,5 +1,7 @@
 # Project Management · SWFL-Calculadora-de-Escenarios
 
+**[Current release · v16](../integration/release-v16.md)** · Public calculator operational. [Backlog](02_PRODUCT_BACKLOG.md) tracks synthetic Gemini validation. Earlier diagrams and status tables retain their original evidence dates.
+
 **Evidence baseline [adcf4c6](https://github.com/djavello/SWFL-Calculadora-de-Escenarios/tree/adcf4c6)**
 
 The analyst approved the preliminary evidence inventory. This expanded register connects its sources to eleven retrospective and working documents. The calculator is the sole product in scope. No raw conversations, source records or local spreadsheets are included.
@@ -34,6 +36,7 @@ The analyst approved the preliminary evidence inventory. This expanded register 
 | E08 | Public v13, Overview control panel · [dashboard screenshot](../diagrams/dashboard.jpg) and 01-functional-architecture, 02-scenario-flow, 03-ui-layout Mermaid/SVG pairs | Observed illustrative behavior. See [Dashboard Architecture](../../README.md#dashboard-architecture). |
 | E09 | Approved preliminary inventory at docs/project-management/README.md, expanded here · [scientific architecture](../architecture/scenario-lab.svg), G03–G04 | Documentation scope and review baseline |
 | E10 | [Stage 9.2 integration record](../integration/stage-9-2.md) · 2026-12-16 UTC | v13 backup verification, field contract, local checks and hosting assessment |
+| E16 | [Public release 16](../integration/release-v16.md) · 2026-12-19 UTC | Sites deployment, Python revision, comparison tests and pending Gemini scope |
 | E15 | [Numerical comparison](../integration/pb05-parity.md) · 2026-12-17 UTC | PB05 synthetic values, error maxima and six discrepancy locations |
 | E14 | [Private Worker experiment](../integration/sites-render.md) · 2026-12-17 UTC | PB04 authenticated execution, denial controls, cold wake and [243 timings](../integration/pb04-timings.md) |
 | E13 | [Render pilot results](../integration/render-results.md) · 2026-12-17 UTC · eae45ac | Synthetic HTTPS tests and Linux process measurements only |

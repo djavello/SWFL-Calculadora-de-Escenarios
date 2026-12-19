@@ -1,5 +1,7 @@
 # PB04 | Authenticated synthetic requests | 2026-12-17 UTC
 
+> Historical checkpoint. Deployment status and operating instructions are maintained in the [v16 release record](release-v16.md).
+
 All rows passed HTTP 200 at both hops and the 14-field response check. See [method and limitations](sites-render.md). Times are wall-clock milliseconds.
 
 | Case | Months | Worker to Render and back | Client to Sites and back |

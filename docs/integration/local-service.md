@@ -1,5 +1,7 @@
 # Stage 9.2.3 · Local Python service
 
+> Historical checkpoint. Deployment status and operating instructions are maintained in the [v16 release record](release-v16.md).
+
 ## PB16 · Public site remediation
 
 Sites recorded v14 on 2026-12-17 at 05:57:01 UTC (00:57:01 EST). Source revision `1d7506514496b9c49fd52b0da45c8cd01cfdd0da` removes one unused data asset from the [v13 checkpoint](stage-9-2.md). Only index.html and scenario-model.js remain in the static directory. Both matched the previous source after line-ending normalization. Keep the full v13 backup private and never republish it as a rollback.

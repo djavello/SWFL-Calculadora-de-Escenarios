@@ -1,5 +1,11 @@
 # Version History
 
+## [Release 16 · E16](../integration/release-v16.md)
+
+Sites v15 was backed up and superseded by public v16 on 2026-12-19 UTC. Sites cc2f3a3 and Python 94fc221 identify separate artifacts. The dataset remains v3. No Git release tag is inferred.
+
+## Earlier evidence
+
 [Scenario Lab · Project Management](README.md) / [Evidence register](README.md#evidence-register) · Retrospective version register
 
 ## Git record

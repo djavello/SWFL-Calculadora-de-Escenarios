@@ -1,5 +1,11 @@
 # Work Breakdown Structure
 
+## [Release 16 · E16](../integration/release-v16.md)
+
+Completed work includes the baseline adapter, shared comparison logic, private response checks, pinned server deployment and public browser verification. Synthetic AI validation is the remaining runtime work package.
+
+## Earlier evidence
+
 [Scenario Lab · Project Management](README.md) / [Evidence register](README.md#evidence-register) · Retrospective decomposition · Open work identified separately
 
 ## Deliverable hierarchy

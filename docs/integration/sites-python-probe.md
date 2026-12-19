@@ -1,5 +1,7 @@
 # PB17 | Sites server compatibility | 2026-12-17 UTC
 
+> Historical checkpoint. Deployment status and operating instructions are maintained in the [v16 release record](release-v16.md).
+
 The current Sites workflow does not accept a standalone Python ASGI entry point. A remote Python runtime was never reached. The production project reported Cloudflare, version 14 and the same update timestamp before and after the experiment. No deployment or registration occurred.
 
 ## Reproduction

@@ -1,5 +1,11 @@
 # Project Timeline
 
+## [Release 16 · E16](../integration/release-v16.md)
+
+2026-12-19 UTC · Server commit 94fc221 recorded at 06:24:00 UTC (01:24:00 EST). Sites v16 deployment succeeded at 06:28:03 UTC (01:28:03 EST). These are events, not work durations.
+
+## Earlier evidence
+
 [Scenario Lab · Project Management](README.md) / [Evidence register](README.md#evidence-register) · Retrospective event register
 
 ![Verified events by UTC date](diagrams/project-timeline.svg)

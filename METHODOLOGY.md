@@ -1,5 +1,11 @@
 # Scenario methodology
 
+## [Production scope · v16](docs/integration/release-v16.md)
+
+The release separates baseline estimation, conditional scenario response and interpretation. Six baseline fields can vary without edits. The original Stage 7 procedure below is retained for reproducibility.
+
+## Research record
+
 ## Interpreting and validating scenarios
 
 The calculator holds explicit inputs at intervention, computes months of supply by identity and estimates the remaining responses from historical associations. Compare each simulated value with the baseline for the same month. These differences cannot identify causal effects or guarantee future outcomes.

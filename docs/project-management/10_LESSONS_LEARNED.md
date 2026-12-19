@@ -1,5 +1,11 @@
 # Lessons Learned
 
+## [Release 16 · E16](../integration/release-v16.md)
+
+A successful calculation can still display the wrong comparison. Check the reference and the values in every panel. Check the server revision pin before deployment and distinguish aggregate gains from city-level results.
+
+## Earlier evidence
+
 [Scenario Lab · Project Management](README.md) / [Evidence register](README.md#evidence-register) · Retrospective synthesis
 
 ## Findings from the evidence

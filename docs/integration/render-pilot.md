@@ -1,5 +1,7 @@
 # PB17 | Synthetic pilot | 2026-12-17 UTC
 
+> Historical checkpoint. Deployment status and operating instructions are maintained in the [v16 release record](release-v16.md).
+
 **Local and remote checks complete.** See the [Render Free results](render-results.md) for deployment details and test boundaries. Production Sites v14 is outside this test.
 
 ## Isolation and startup

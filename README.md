@@ -1,8 +1,12 @@
 # SWFL Real Estate Data — Scenario Lab
 
+**[Open Scenario Lab · public v16](https://swfl-calculadora-escenarios-dayron.cloudygate16.chatgpt.site/)** · [User guide and release evidence](docs/integration/release-v16.md) · [Change history](CHANGELOG.md)
+
+Published 19 December 2026 UTC. Nine cities, seven controls, fourteen indicators and four-, five- or six-month projections. Without edits, estimated months are compared with October 2026. After an edit, both values refer to the selected month. Interpretation runs independently of Gemini. Free-tier testing for Relationships remains pending.
+
 **Can a housing analyst explore a change in inventory or sales when the available observations cover overlapping three-month windows?** Scenario Lab follows that question from data reconstruction to a tested scenario calculator for nine Southwest Florida cities.
 
-**[Statistical reliability audit · closed](docs/reliability.md)** — The original engine and v3 remain in use. The dashboard compares same-month scenarios using historical associations. Simulated differences do not establish causal effects or guarantee future outcomes.
+**[Statistical reliability audit · closed](docs/reliability.md)** — The original engine and v3 remain in use. Edited scenarios compare the same month using historical associations. Simulated differences do not establish causal effects or guarantee future outcomes.
 
 The most useful result came from comparing models against a simple benchmark. Ridge regression improved on the first forecast for 8 of 14 indicators, yet beat repeating the last month for only 6. The calculator therefore asks what would change **given a user’s assumptions**. The baseline is hypothetical.
 
@@ -12,11 +16,17 @@ The most useful result came from comparing models against a simple benchmark. Ri
 
 **[Open the public SWFL scenario calculator](https://swfl-calculadora-escenarios-dayron.cloudygate16.chatgpt.site/)** · [Portfolio SVG](docs/architecture/scenario-lab.svg) · [Editable Mermaid source](docs/architecture/scenario-lab.mmd)
 
-The dashed lines show [human oversight and generative AI assistance](AI_ASSISTED_DEVELOPMENT.md) across reconstruction, modeling, simulation and structural validation. [Ridge regression](EXPERIMENT_LOG.md) remains an independent experiment. The dashed arrow identifies the separate web prototype. Its connection to the audited Python engine has not been verified.
+The dashed lines show [human oversight and generative AI assistance](AI_ASSISTED_DEVELOPMENT.md) across reconstruction, modeling, simulation and structural validation. [Ridge regression](EXPERIMENT_LOG.md) remains an independent experiment. The dashed arrow records the early prototype boundary. The production path is shown below.
 
 ## Dashboard Architecture
 
-The [public calculator](https://swfl-calculadora-escenarios-dayron.cloudygate16.chatgpt.site/) identifies itself as an interactive prototype with illustrative values. Its control panel explicitly states that the statistical engine is disconnected. The diagrams distinguish the observed interface from the audited Python implementation.
+![Live production architecture](docs/diagrams/04-production-v16.svg)
+
+[Runtime and evidence](docs/integration/release-v16.md) · [Editable source](docs/diagrams/04-production-v16.mmd)
+
+### Historical dashboard evidence
+
+The following three diagrams, screenshot and browser notes document the earlier prototype and engineering investigation. They predate the v16 deployment and its verified Python connection.
 
 ### 1. Dashboard Functional Architecture
 
@@ -26,7 +36,7 @@ The [public calculator](https://swfl-calculadora-escenarios-dayron.cloudygate16.
 
 **Observed in the browser.** The city menu offers nine cities and an all-cities option. The inspection covered Cape Coral and Fort Myers, all three horizons, all seven sliders, the trend selector, analysis and reset. In Fort Myers at four months, changing inventory from 1,130 to 1,200 changed the displayed trend difference from zero to +6.1%. Reset restored the original inventory and zero difference. This checks visual behavior only.
 
-**Integration pending verification.** Both views count 14 indicators, but their definitions differ. The dashboard includes days to pending and the pending-to-sold ratio. The [Python indicator list](swfl_simulador_etapa6.py) includes inventory over 60 days and the average sale-to-original-list ratio instead. Live indicator alignment, date handling and end-to-end numerical agreement remain unverified.
+**Field differences at inspection time.** Both views count 14 indicators, but their definitions differ. The dashboard includes days to pending and the pending-to-sold ratio. The [Python indicator list](swfl_simulador_etapa6.py) includes inventory over 60 days and the average sale-to-original-list ratio instead. Live indicator alignment, date handling and end-to-end numerical agreement remain unverified.
 
 ### 2. Scenario Calculation and Data Flow
 
@@ -52,7 +62,7 @@ The Mermaid files describe the components and connections. The portfolio SVGs us
 
 [Management index and evidence register](docs/project-management/README.md) · [Product backlog](docs/project-management/02_PRODUCT_BACKLOG.md) · [Acceptance criteria](docs/project-management/09_ACCEPTANCE_CRITERIA.md)
 
-The eleven records distinguish verified events from retrospective analysis. The analyst sets priorities and approves increments. The [offline indicator contract](docs/integration/stage-9-2.md) maps all 14 fields. [Sites v14 and the local FastAPI tests](docs/integration/local-service.md) document the removal of an unused static dataset and exact local agreement with Stage 8. The live prototype still requires separate integration and parity checks.
+The eleven records distinguish verified events from retrospective analysis. The analyst sets priorities and approves increments. The [offline indicator contract](docs/integration/stage-9-2.md) maps all 14 fields. [Sites v14 and the local FastAPI tests](docs/integration/local-service.md) document the removal of an unused static dataset and exact local agreement with Stage 8. The [v16 verification record](docs/integration/release-v16.md#evidence-and-limits) distinguishes local parity from live smoke tests.
 
 | Scope | History | Milestones |
 | --- | --- | --- |
@@ -74,7 +84,7 @@ The eleven records distinguish verified events from retrospective analysis. The 
 
 ## What you can explore
 
-Choose Bonita Springs, Cape Coral, Estero, Fort Myers, Lehigh Acres, Marco Island, Naples, Port Charlotte or Punta Gorda. Adjust one or more of seven controls in November 2026 and compare the monthly paths through February, March or April 2027.
+Choose Bonita Springs, Cape Coral, Estero, Fort Myers, Lehigh Acres, Marco Island, Naples, Port Charlotte or Punta Gorda. Select a starting month from July 2026 through March 2027. The last reconstructed month is October 2026. Choose a four-, five- or six-month horizon to explore the monthly paths. Select **Ver análisis del escenario** for the starting month or **Restablecer** to return to October without edits.
 
 For example, the Stage 7 demonstration raises median sale price by 10% and inventory by 20% in the first month. Compare each subsequent month against its own baseline to see how the adjustment fades.
 

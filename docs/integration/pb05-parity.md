@@ -1,5 +1,7 @@
 # PB05 | Synthetic numerical comparison | 2026-12-17 UTC
 
+> Historical checkpoint. Deployment status and operating instructions are maintained in the [v16 release record](release-v16.md).
+
 **All 34,020 values agreed at the mapped display precision.** Before rounding, 34,014 were numerically equal and six differed by one unit in the last place (ULP). Exact numerical identity did not hold. This finding applies only to the synthetic pilot.
 
 ## Evidence and controls

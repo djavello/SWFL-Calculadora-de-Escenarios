@@ -1,5 +1,11 @@
 # Gantt Chart
 
+## [Release 16 · E16](../integration/release-v16.md)
+
+The public release is a verified milestone on 2026-12-19 UTC. The historical Gantt diagram retains its original evidence window. No duration or date is assigned to the quota-dependent check.
+
+## Earlier evidence
+
 [Scenario Lab · Project Management](README.md) / [Evidence register](README.md#evidence-register) · Retrospective milestone chart
 
 ## Milestone view · UTC

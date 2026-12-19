@@ -1,5 +1,7 @@
 # PB17 | Render Free results | 2026-12-17 UTC
 
+> Historical checkpoint. Deployment status and operating instructions are maintained in the [v16 release record](release-v16.md).
+
 Render served [eae45ac](https://github.com/djavello/SWFL-Calculadora-de-Escenarios/commit/eae45acf60349a09b4c38c3cc32ce12a6908f27c) on the Free Python web service swfl-scenario-pilot in Oregon. The build checked the full Git SHA before installing requirements-api.txt. Automatic deployments were disabled. The [launcher](../../integration/start_pilot.sh) used one Uvicorn worker. Sites v14 remained separate. Only synthetic cases were exercised.
 
 ## Remote HTTPS tests

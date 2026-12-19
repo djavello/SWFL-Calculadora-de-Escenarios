@@ -1,5 +1,11 @@
 # Reconstructing monthly housing indicators
 
+## [Production scope · v16](docs/integration/release-v16.md)
+
+October 2026 is the final reconstructed month. Later estimates are generated at runtime and are never written back to v3.
+
+## Research record
+
 [Recovered implementation](simulate_redfin_statistically.py) · [Experiment log](EXPERIMENT_LOG.md) · [Scenario mathematics](MATHEMATICAL_MODEL.md)
 
 Redfin supplies overlapping three-month periods. In this case, 32 periods per city span 34 months from January 2024 through October 2026. Adding adjacent periods would count two months twice. The reconstruction uses different assumptions for flows, stocks and distribution summaries.

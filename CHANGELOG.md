@@ -1,5 +1,14 @@
 # Change history
 
+## 2026-12-19 UTC · [Public release 16](docs/integration/release-v16.md)
+
+- Replaced v15 at the existing address after retaining its source. Deployed the [pinned Python revision](https://github.com/djavello/SWFL-Calculadora-de-Escenarios/commit/94fc221d628be63e169ef7e5d439af23774b736c) on Render Free.
+- Applied the existing mixed forecast to two additional baseline fields and measured price uncertainty from the reconstructed cutoff.
+- Aligned Overview and Interpretation references, month labels, comparison precision and new-listing terminology. Reset restores October 2026. Analyze opens the beginning of the selected month's reading.
+- Preserved v3 and the response engine. Recorded 27 local response comparisons and a live Fort Myers check. External Gemini processing remains disabled for real data.
+
+## Earlier milestones
+
 This record follows the supplied stage labels. No release dates or version tags are inferred. Independent documentation for Stages 1–6 was unavailable. The simulator filename identifies a dependency without establishing a development history.
 
 ## [Statistical reliability audit closed](docs/reliability.md)

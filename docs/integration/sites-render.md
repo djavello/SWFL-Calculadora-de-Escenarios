@@ -1,5 +1,7 @@
 # PB04 | Private Sites Worker to Render Free | 2026-12-17 UTC
 
+> Historical checkpoint. Deployment status and operating instructions are maintained in the [v16 release record](release-v16.md).
+
 **PB04 completed for the private synthetic path.** The owner-only Sites v1 Worker at source 557ccb735062bb33e88847bf990e1d5c5ac3ea5e called the [Render pilot](render-results.md) at eae45ac. Public Sites v14 stayed independent.
 
 ## Authenticated run

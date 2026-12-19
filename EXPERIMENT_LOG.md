@@ -1,5 +1,11 @@
 # Experiment log
 
+## [Production scope · v16](docs/integration/release-v16.md)
+
+The later baseline comparison retained the existing mixed candidate for two fields. The evaluation window informed selection, so the reported gains are exploratory. Ridge remains outside production.
+
+## Research record
+
 [Research overview](README.md) · [Validation tables](VALIDATION.md) · [Mathematical model](MATHEMATICAL_MODEL.md)
 
 The analyst compared progressively more complex methods against simple alternatives. A lower mean absolute error (MAE) wins within an indicator. The counts below give each indicator one vote, regardless of units or improvement size.

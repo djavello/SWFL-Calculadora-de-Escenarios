@@ -1,5 +1,7 @@
 # Statistical reliability audit · Closed
 
+> Audit closed. The [v16 baseline comparison](integration/release-v16.md#evidence-and-limits) concerns time projections. The approved response policy remains unchanged.
+
 The analyst approved retaining the original scenario engine and the unchanged v3 reconstruction. The calculator compares a hypothetical baseline with a multivariate simulation under selected inputs for the same month. Its remaining estimates reflect historical associations. A joint increase in price and sales cannot establish that raising prices causes more sales. Neither series guarantees a future outcome.
 
 ## What the calculator measures

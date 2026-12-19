@@ -1,5 +1,11 @@
 # Acceptance Criteria
 
+## [Release 16 · E16](../integration/release-v16.md)
+
+Accepted for v16: identical complete responses for 27 local comparisons, matching reference periods across panels, preserved inputs and a live Fort Myers check. Pending separately: synthetic Gemini quality, latency, caching and fallback checks.
+
+## Earlier evidence
+
 [Scenario Lab · Project Management](README.md) / [Evidence register](README.md#evidence-register) · Retrospective checks and proposed completion criteria
 
 ## Acceptance matrix

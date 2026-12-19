@@ -1,5 +1,7 @@
 # Local dashboard release candidate
 
+> Historical checkpoint. Deployment status and operating instructions are maintained in the [v16 release record](release-v16.md).
+
 The candidate uses the private Stage 8 adapter and its existing v3 digest check. It does not deploy the dashboard, include the workbook or change the public calculator. Keep the server on loopback. A local browser is inside the data boundary. Loopback and same-origin checks do not authenticate other processes on the computer.
 
 ## Running locally

@@ -1,5 +1,11 @@
 # Project Charter
 
+## [Release 16 · E16](../integration/release-v16.md)
+
+The calculator was released on the existing public URL. Scope remains nine cities, seven inputs and fourteen outputs. The optional AI evaluation has a separate acceptance gate.
+
+## Earlier evidence
+
 [Scenario Lab · Project Management](README.md) / [Evidence register](README.md#evidence-register) · Retrospective charter · Proposed working agreement
 
 ## Product goal

@@ -1,5 +1,11 @@
 # Human decisions and generative AI assistance
 
+## [Production scope · v16](docs/integration/release-v16.md)
+
+Research assistance and runtime generation are separate. The selected-month reading uses calculated indicators. Gemini Flash testing for Relationships is pending free quota and is restricted to synthetic inputs.
+
+## Research record
+
 [Case study](README.md) · [Experiment log](EXPERIMENT_LOG.md) · [Validation](VALIDATION.md)
 
 The analyst defined the question, chose the controls and accepted the final structural audit. ChatGPT assisted with mathematical exploration, drafting code and interpreting experiments. Codex helped recover the source, reproduce evaluations, review documentation and publish the approved work. The account below draws on partial conversation summaries and executable evidence. Individual equations cannot be attributed to a particular participant.

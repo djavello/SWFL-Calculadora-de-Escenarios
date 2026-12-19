@@ -1,5 +1,11 @@
 # Mathematics of a conditional scenario
 
+## [Production scope · v16](docs/integration/release-v16.md)
+
+The production adapter applies the existing mixed rule to days on market and the share of inventory over 60 days before scenario propagation. The response equations below are unchanged.
+
+## Research record
+
 [Model inputs](METHODOLOGY.md) · [Reconstruction](DATA_RECONSTRUCTION.md) · [Forecast comparison](EXPERIMENT_LOG.md)
 
 ## From 14 indicators to 13 modeled changes

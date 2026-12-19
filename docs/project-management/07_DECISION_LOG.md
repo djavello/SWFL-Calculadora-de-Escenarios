@@ -1,5 +1,11 @@
 # Decision Log
 
+## [Release 16 · E16](../integration/release-v16.md)
+
+Use October 2026 for unedited estimates and the same-month baseline after edits. Retain the original response engine. Apply the mixed candidate to two additional baseline fields. Keep Gemini separate from the calculator’s core operation.
+
+## Earlier evidence
+
 [Scenario Lab · Project Management](README.md) / [Evidence register](README.md#evidence-register) · Retrospective register · Unresolved decisions identified separately
 
 ## Decisions and evidence

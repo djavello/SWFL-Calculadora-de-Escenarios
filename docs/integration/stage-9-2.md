@@ -1,5 +1,7 @@
 # Scenario Lab · Integration record
 
+> Historical checkpoint. Deployment status and operating instructions are maintained in the [v16 release record](release-v16.md).
+
 **2026-12-16 · Local work only · Phases 9.2.1 and 9.2.2**
 
 ## 9.2.1 · Recovery checkpoint

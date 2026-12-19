@@ -1,5 +1,11 @@
 # Validation evidence
 
+## [Production scope · v16](docs/integration/release-v16.md)
+
+Release verification compared 27 complete local responses and checked Fort Myers in production. The Stage 8 counts below describe structural tests. They do not measure forecast accuracy or establish exhaustive live parity.
+
+## Research record
+
 **Stage 8 passed the structural audit.** The engine reproduced the baseline with no edits and preserved the requested first-month changes under the tested conditions. Predictive performance remains uncertain.
 
 See the [experiment log](EXPERIMENT_LOG.md) for the reproduced Stage 7.1 and 7.2 forecast comparisons and the [reconstruction checks](DATA_RECONSTRUCTION.md) for rolling totals.

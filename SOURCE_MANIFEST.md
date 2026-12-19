@@ -1,5 +1,11 @@
 # Source manifest
 
+## [Production scope · v16](docs/integration/release-v16.md)
+
+The deployed adapter is pinned to Git revision 94fc221 on integration-synthetic. Sites source and the verified workbook are maintained separately. The release record identifies the private revision without distributing it.
+
+## Research record
+
 Recovered files preserved byte-for-byte from the v2 documentation package. SHA-256 verifies integrity, not authorship or data rights.
 
 | File | SHA-256 |
