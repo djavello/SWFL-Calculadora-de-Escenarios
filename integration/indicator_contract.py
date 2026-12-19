@@ -51,13 +51,15 @@ def input_map(edits):
     return result
 
 
-def aligned_rows(rows, display, horizon):
+def aligned_rows(rows, display, horizon, start=FIRST_MONTH):
     """Keep original Python values and match each baseline to the same month."""
     if type(horizon) is not int or horizon not in HORIZONS or len(rows) != horizon:
         raise ValueError("Unsupported or incomplete scenario horizon")
+    first = date.fromisoformat(start + "-01")
     result = []
     for i, row in enumerate(rows):
-        month = date(2026 + (10 + i) // 12, (10 + i) % 12 + 1, 1).strftime("%Y-%m")
+        years, offset = divmod(first.month - 1 + i, 12)
+        month = date(first.year + years, offset + 1, 1).strftime("%Y-%m")
         if row["mes"] != month or row["ciudad"] != rows[0]["ciudad"]:
             raise ValueError("Unexpected month or city")
         entry = {"city": row["ciudad"], "month": month}

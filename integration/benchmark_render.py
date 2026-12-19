@@ -39,11 +39,11 @@ def memory():
     return [round(n / 1e6, 2) for n in (info.rss, info.peak)]
 
 
-def fixture(destination="synthetic.xlsx"):
+def fixture(destination="synthetic.xlsx", *, seed=17):
     from openpyxl import Workbook
     from swfl_simulador_etapa6 import DISPLAY
 
-    rng = Random(17)
+    rng = Random(seed)
     book = Workbook()
     sheet = book.active
     sheet.append(["Ciudad", "Mes", *DISPLAY])
