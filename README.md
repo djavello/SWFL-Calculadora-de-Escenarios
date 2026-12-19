@@ -10,13 +10,29 @@ Published 19 December 2026 UTC. Nine cities, seven controls, fourteen indicators
 
 The most useful result came from comparing models against a simple benchmark. Ridge regression improved on the first forecast for 8 of 14 indicators, yet beat repeating the last month for only 6. The calculator therefore asks what would change **given a user’s assumptions**. The baseline is hypothetical.
 
+## Version 16 in pictures
+
+These browser captures use **synthetic Test0 inputs** in the release 16 interface. The Spanish labels match the product. No real city records appear. Select an image to inspect it at full size.
+
+[![Overview · Compare the January estimate with the October cutoff](docs/screenshots/v16/overview.jpg)](docs/screenshots/v16/overview.jpg)
+
+| Interpretation · selected month | 14 indicators · start and endpoint |
+| --- | --- |
+| [![Interpretation · Read the selected month and the implications for buyers and sellers](docs/screenshots/v16/interpretation.jpg)](docs/screenshots/v16/interpretation.jpg) | [![14 indicators · Compare January starting values with July endpoints](docs/screenshots/v16/indicators.jpg)](docs/screenshots/v16/indicators.jpg) |
+
+| Relationships · offline fallback | Modified scenario · one price edit |
+| --- | --- |
+| [![Relationships · See the fallback when external analysis is unavailable](docs/screenshots/v16/relationships.jpg)](docs/screenshots/v16/relationships.jpg) | [![Modified scenario · Change the January median sale price while keeping all other inputs fixed](docs/screenshots/v16/modified.jpg)](docs/screenshots/v16/modified.jpg) |
+
+[Follow the synthetic example](docs/integration/release-v16.md#visual-walkthrough) to see why a January price edit and the July projection differ. [Review all eight diagrams](docs/diagrams/README.md).
+
 ## Scientific architecture
 
-![Six stages from rolling Redfin data to a separate web prototype. Ridge branches from reconstruction. Human oversight and generative AI support research across stages.](docs/architecture/scenario-lab.svg)
+![Six stages from rolling Redfin data to the deployed web calculator. Ridge branches from reconstruction. Human oversight and generative AI support research across stages.](docs/architecture/scenario-lab.svg)
 
 **[Open the public SWFL scenario calculator](https://swfl-calculadora-escenarios-dayron.cloudygate16.chatgpt.site/)** · [Portfolio SVG](docs/architecture/scenario-lab.svg) · [Editable Mermaid source](docs/architecture/scenario-lab.mmd)
 
-The dashed lines show [human oversight and generative AI assistance](AI_ASSISTED_DEVELOPMENT.md) across reconstruction, modeling, simulation and structural validation. [Ridge regression](EXPERIMENT_LOG.md) remains an independent experiment. The dashed arrow records the early prototype boundary. The production path is shown below.
+The dashed lines show [human oversight and generative AI assistance](AI_ASSISTED_DEVELOPMENT.md) across reconstruction, modeling, simulation and structural validation. [Ridge regression](EXPERIMENT_LOG.md) remains an independent experiment. The solid path leads to the public application. Runtime AI is optional and separate from the engine.
 
 ## Dashboard Architecture
 
@@ -24,19 +40,15 @@ The dashed lines show [human oversight and generative AI assistance](AI_ASSISTED
 
 [Runtime and evidence](docs/integration/release-v16.md) · [Editable source](docs/diagrams/04-production-v16.mmd)
 
-### Historical dashboard evidence
-
-The following three diagrams, screenshot and browser notes document the earlier prototype and engineering investigation. They predate the v16 deployment and its verified Python connection.
+The next three diagrams explain the user workflow, Python calculation and desktop layout in release 16.
 
 ### 1. Dashboard Functional Architecture
 
-![Public controls and illustrative comparisons above the separate Python engine and its 14 outputs.](docs/diagrams/01-functional-architecture.svg)
+![Scenario controls, the authenticated service and 14 outputs.](docs/diagrams/01-functional-architecture.svg)
 
 [Open SVG](docs/diagrams/01-functional-architecture.svg) · [Editable Mermaid source](docs/diagrams/01-functional-architecture.mmd)
 
-**Observed in the browser.** The city menu offers nine cities and an all-cities option. The inspection covered Cape Coral and Fort Myers, all three horizons, all seven sliders, the trend selector, analysis and reset. In Fort Myers at four months, changing inventory from 1,130 to 1,200 changed the displayed trend difference from zero to +6.1%. Reset restored the original inventory and zero difference. This checks visual behavior only.
-
-**Field differences at inspection time.** Both views count 14 indicators, but their definitions differ. The dashboard includes days to pending and the pending-to-sold ratio. The [Python indicator list](swfl_simulador_etapa6.py) includes inventory over 60 days and the average sale-to-original-list ratio instead. Live indicator alignment, date handling and end-to-end numerical agreement remain unverified.
+Choose one city and a starting month. The seven fields change that month. The horizon determines the number of subsequent monthly results. The [release record](docs/integration/release-v16.md) distinguishes production checks from synthetic pilot tests.
 
 ### 2. Scenario Calculation and Data Flow
 
@@ -52,11 +64,7 @@ The [conservative engine](swfl_motor_escenarios_conservador_etapa7.py) estimates
 
 [Open SVG](docs/diagrams/03-ui-layout.svg) · [Editable Mermaid source](docs/diagrams/03-ui-layout.mmd)
 
-The diagram translates the desktop layout into English. The original Spanish screenshot below shows the **Overview** tab for Cape Coral with a six-month horizon. The dashed reference line and solid estimate both use illustrative values.
-
-[![SWFL MarketLab overview for Cape Coral with six months selected and the sale price trend visible.](docs/diagrams/dashboard.jpg)](docs/diagrams/dashboard.jpg)
-
-The Mermaid files describe the components and connections. The portfolio SVGs use manually positioned text and connectors for consistent rendering.
+The desktop diagram translates the Spanish Overview labels into English. The [current screenshots](#version-16-in-pictures) show all four tabs. The [archived prototype](docs/diagrams/dashboard.jpg) is retained only as historical evidence.
 
 ## Project Management
 

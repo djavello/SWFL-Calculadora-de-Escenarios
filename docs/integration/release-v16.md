@@ -38,6 +38,40 @@ Select one of nine cities, a starting month and a horizon of four, five or six m
 
 The seven controls cover median sale price, homes sold, new listings, inventory, pending sales, median days on market and median price of new listings. New listings enter the market during the month. Inventory measures available homes. Pending sales are under contract and may not close. The other seven fields cover months of supply, price per square foot, average sale-to-list ratio, shares sold above and below list, inventory over 60 days and average sale-to-original-list ratio.
 
+## Visual walkthrough
+
+These are desktop browser screenshots of the v16 dashboard from the retained Sites artifact, served locally with the [synthetic fixture](https://github.com/djavello/SWFL-Calculadora-de-Escenarios/blob/94fc221d628be63e169ef7e5d439af23774b736c/integration/benchmark_render.py) and release Python adapter. Test0 is a fictional location. The interface retains its Spanish labels and release badge. No v3 workbook, real market values, account screens or credentials were used for the gallery.
+
+### 1. Overview
+
+The October 2026 cutoff and January 2027 estimate are the two columns in the upper panel. The four cards refer to July, six months after January. The price paths coincide before any edit.
+
+[![Overview · Compare the January estimate with the October cutoff](../screenshots/v16/overview.jpg)](../screenshots/v16/overview.jpg)
+
+### 2. Interpretation
+
+The narrative describes January. The synthetic example has fewer closed sales than in October and more pending sales. Within January, pending sales still fall short of completed sales. These two comparisons answer different questions.
+
+[![Interpretation · Read the selected month and the implications for buyers and sellers](../screenshots/v16/interpretation.jpg)](../screenshots/v16/interpretation.jpg)
+
+### 3. 14 indicators
+
+Each card pairs a January value with a July value. The starting month is separate from the six subsequent months. An unchanged price can coexist with a change in sales.
+
+[![14 indicators · Compare January starting values with July endpoints](../screenshots/v16/indicators.jpg)](../screenshots/v16/indicators.jpg)
+
+### 4. Relationships
+
+The local capture session returned an unavailable status for external analysis. The tab offers a retry and preserves the current inputs. No Gemini request was sent. This screenshot documents fallback behavior only.
+
+[![Relationships · See the fallback when external analysis is unavailable](../screenshots/v16/relationships.jpg)](../screenshots/v16/relationships.jpg)
+
+### 5. Modified scenario
+
+Keep Test0, January 2027 and six months selected. Change only the median sale price from **$103,497 to $110,000**. The upper panel switches to the January baseline versus the edited January scenario (+6.3%). The July scenario ends at **$104,242**, about 0.7% above the July baseline of $103,497. The smaller gap reflects the simulator’s propagation rule. It provides no evidence of real-world price appreciation.
+
+[![Modified scenario · Change the January median sale price while keeping all other inputs fixed](../screenshots/v16/modified.jpg)](../screenshots/v16/modified.jpg)
+
 ## Baseline and uncertainty
 
 The release adapter extends the Stage 7 baseline. The Stage 8 multivariate response engine, explicit user edits and v3 workbook are preserved. The original research scripts remain the reference for the earlier experiments.

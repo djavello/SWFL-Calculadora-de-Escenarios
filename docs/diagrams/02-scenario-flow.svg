@@ -9,12 +9,12 @@
 <text x="24" y="77" font-size="13" font-weight="700" text-anchor="start" fill="#48647D" letter-spacing="1.2">INITIAL MONTH</text>
 <g id="reference"><rect x="24" y="93" width="316" height="100" fill="#F3F7FA" stroke="#7190A7"/>
 <text x="182" y="126" font-size="16" font-weight="700" text-anchor="middle" fill="#102F49" >01 · Reference data</text>
-<text x="182" y="148" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >City baseline by month</text>
+<text x="182" y="148" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >Monthly v3 baseline and estimates</text>
 <text x="182" y="170" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >Recent sales history</text>
 </g>
 <g id="edit"><rect x="382" y="93" width="316" height="100" fill="#F3F7FA" stroke="#7190A7"/>
 <text x="540" y="126" font-size="16" font-weight="700" text-anchor="middle" fill="#102F49" >02 · User edits</text>
-<text x="540" y="148" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >Percentage or absolute values</text>
+<text x="540" y="148" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >Seven absolute input fields</text>
 <text x="540" y="170" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >Round adjusted home counts</text>
 </g>
 <g id="infer"><rect x="740" y="93" width="316" height="100" fill="#F3F7FA" stroke="#7190A7"/>
@@ -50,5 +50,5 @@
 </g>
 <path d="M182 351V432H378" fill="none" stroke="#425B71" stroke-width="1.7" marker-end="url(#arrow)"/>
 <path d="M698 432H898V355" fill="none" stroke="#425B71" stroke-width="1.7" marker-end="url(#arrow)"/>
-<text x="540" y="509" font-size="15" font-weight="400" text-anchor="middle" fill="#48647D" >The Python engine returns monthly records. The public prototype updates illustrative values independently.</text>
+<text x="540" y="509" font-size="15" font-weight="400" text-anchor="middle" fill="#48647D" >The Worker returns the starting month and monthly results to the dashboard.</text>
 </svg>

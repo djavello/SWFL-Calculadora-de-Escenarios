@@ -28,6 +28,8 @@ UTC is authoritative. The Florida column uses EST (UTC−05:00) for the Southwes
 | 2026-12-16 05:10:19 | 2026-12-16 00:10:19 | Public access policy updated | E07 policy |
 | 2026-12-16 05:31:40 | 2026-12-16 00:31:40 | Scientific diagram added | G03 |
 | 2026-12-16 05:35:52 | 2026-12-16 00:35:52 | Oversight links and validation label refined | G04 |
+| 2026-12-19 06:24:00 | 2026-12-19 01:24:00 | Python revision 94fc221 committed | E16 |
+| 2026-12-19 06:28:03 | 2026-12-19 01:28:03 | Sites v16 deployment confirmed | E16 |
 
 The [version history](11_VERSION_HISTORY.md) lists all 13 publication records, including v4–v12. The access policy is a separate metadata event. The UTC offset embedded in the four Git commits was −06:00. The table converts those instants to Florida time.
 

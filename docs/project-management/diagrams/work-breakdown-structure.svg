@@ -34,8 +34,8 @@
 <g id="n20"><rect x="442" y="223" width="196" height="38" fill="#E8F6F2" stroke="#338375"/>
 <text x="540" y="247" font-size="14" font-weight="700" text-anchor="middle" fill="#0B5248" >3.1  Structural audit</text>
 </g>
-<g id="n21"><rect x="442" y="271" width="196" height="38" fill="#FFF8E9" stroke="#B88737" stroke-dasharray="5 3"/>
-<text x="540" y="295" font-size="14" font-weight="700" text-anchor="middle" fill="#714B11" >3.2  Web parity</text>
+<g id="n21"><rect x="442" y="271" width="196" height="38" fill="#E8F6F2" stroke="#338375"/>
+<text x="540" y="295" font-size="14" font-weight="700" text-anchor="middle" fill="#0B5248" >3.2  Pilot parity</text>
 </g>
 <g id="w3"><rect x="651" y="166" width="196" height="45" fill="#E9EFF7" stroke="#7891AA"/>
 <text x="749" y="193.5" font-size="16" font-weight="700" text-anchor="middle" fill="#143550" >4 · Interface</text>
@@ -46,8 +46,8 @@
 <g id="n31"><rect x="651" y="271" width="196" height="38" fill="#E8F6F2" stroke="#338375"/>
 <text x="749" y="295" font-size="14" font-weight="700" text-anchor="middle" fill="#0B5248" >4.2  Field mapping</text>
 </g>
-<g id="n32"><rect x="651" y="319" width="196" height="38" fill="#FFF8E9" stroke="#B88737" stroke-dasharray="5 3"/>
-<text x="749" y="343" font-size="14" font-weight="700" text-anchor="middle" fill="#714B11" >4.3  Integration check</text>
+<g id="n32"><rect x="651" y="319" width="196" height="38" fill="#E8F6F2" stroke="#338375"/>
+<text x="749" y="343" font-size="14" font-weight="700" text-anchor="middle" fill="#0B5248" >4.3  Release 16</text>
 </g>
 <g id="w4"><rect x="860" y="166" width="196" height="45" fill="#E9EFF7" stroke="#7891AA"/>
 <text x="958" y="193.5" font-size="16" font-weight="700" text-anchor="middle" fill="#143550" >5 · Governance</text>

@@ -1,6 +1,6 @@
 # Project Management · SWFL-Calculadora-de-Escenarios
 
-**[Current release · v16](../integration/release-v16.md)** · Public calculator operational. [Backlog](02_PRODUCT_BACKLOG.md) tracks synthetic Gemini validation. Earlier diagrams and status tables retain their original evidence dates.
+**[Current release · v16](../integration/release-v16.md)** · Public calculator operational. [Backlog](02_PRODUCT_BACKLOG.md) tracks synthetic Gemini validation. The [visual register](../diagrams/README.md) covers the v16 diagrams. Earlier status tables retain their original evidence dates.
 
 **Evidence baseline [adcf4c6](https://github.com/djavello/SWFL-Calculadora-de-Escenarios/tree/adcf4c6)**
 

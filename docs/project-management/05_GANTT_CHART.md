@@ -2,7 +2,7 @@
 
 ## [Release 16 · E16](../integration/release-v16.md)
 
-The public release is a verified milestone on 2026-12-19 UTC. The historical Gantt diagram retains its original evidence window. No duration or date is assigned to the quota-dependent check.
+The public release is a verified milestone on 2026-12-19 UTC. The chart includes the Python and Sites publication milestone. No duration or date is assigned to the quota-dependent check.
 
 ## Earlier evidence
 
@@ -23,6 +23,7 @@ The shared calendar shows discrete events. A diamond marks a recorded day. A bla
 | Research repository | G01–G02 · December 16 | Initial import and recovered research |
 | Audience | E07 · December 16 | Public policy record |
 | Scientific architecture | G03–G04 · December 16 | Original and refined diagram |
+| Production | E16 · December 19 | Python revision and public Sites v16 |
 
 ## Where scheduling stops
 

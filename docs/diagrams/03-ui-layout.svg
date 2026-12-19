@@ -7,15 +7,15 @@
 <text x="252" y="37" font-size="19" font-weight="400" text-anchor="start" fill="#48647D" >Dashboard UI Layout</text>
 <text x="1056" y="36" font-size="13" font-weight="700" text-anchor="end" fill="#48647D" letter-spacing="1.3">03  /  DESKTOP VIEW</text>
 <g id="nav"><rect x="24" y="61" width="1032" height="45" fill="#E9EFF7" stroke="#7891AA"/>
-<text x="540" y="88.5" font-size="15" font-weight="700" text-anchor="middle" fill="#143550" >SWFL MarketLab         ·         Overview         /         Interpretation         /         14 indicators         /         Relationships         ·         Illustrative values</text>
+<text x="540" y="88.5" font-size="15" font-weight="700" text-anchor="middle" fill="#143550" >SWFL MarketLab         ·         Overview         /         Interpretation         /         14 indicators         /         Relationships         ·         Release 16</text>
 </g>
 <g id="city"><rect x="24" y="119" width="700" height="43" fill="#F8FAFC" stroke="#758492"/>
-<text x="374" y="145.5" font-size="15" font-weight="700" text-anchor="middle" fill="#384D60" >Market scenario     ·     Cape Coral     ·     Six months after the change</text>
+<text x="374" y="145.5" font-size="15" font-weight="700" text-anchor="middle" fill="#384D60" >Market scenario     ·     Cape Coral     ·     Six-month horizon</text>
 </g>
 <g id="settings"><rect x="740" y="119" width="316" height="92" fill="#E9EFF7" stroke="#7891AA"/>
 <text x="898" y="148" font-size="16" font-weight="700" text-anchor="middle" fill="#143550" >Scenario settings</text>
 <text x="898" y="170" font-size="15" font-weight="400" text-anchor="middle" fill="#143550" >City · Horizon</text>
-<text x="898" y="192" font-size="15" font-weight="400" text-anchor="middle" fill="#143550" >Timing preset · Change date</text>
+<text x="898" y="192" font-size="15" font-weight="400" text-anchor="middle" fill="#143550" >Starting month</text>
 </g>
 <g id="bars"><rect x="24" y="175" width="700" height="117" fill="#F3F7FA" stroke="#7190A7"/>
 <text x="374" y="216.5" font-size="16" font-weight="700" text-anchor="middle" fill="#102F49" >14 indicator comparisons</text>
@@ -32,20 +32,20 @@
 <text x="898" y="398.5" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >Days on market</text>
 <text x="898" y="420.5" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >New listing price</text>
 </g>
-<g id="kpi0"><rect x="24" y="305" width="169" height="63" stroke="#338375" fill="#E8F6F2"/><text x="108.5" y="332" font-size="15" fill="#0B5248" font-weight="700" text-anchor="middle">Sale price</text><text x="108.5" y="352" font-size="14" fill="#0B5248" text-anchor="middle">vs. baseline</text></g>
-<g id="kpi1"><rect x="201" y="305" width="169" height="63" stroke="#338375" fill="#E8F6F2"/><text x="285.5" y="332" font-size="15" fill="#0B5248" font-weight="700" text-anchor="middle">Homes sold</text><text x="285.5" y="352" font-size="14" fill="#0B5248" text-anchor="middle">vs. baseline</text></g>
-<g id="kpi2"><rect x="378" y="305" width="169" height="63" stroke="#338375" fill="#E8F6F2"/><text x="462.5" y="332" font-size="15" fill="#0B5248" font-weight="700" text-anchor="middle">Inventory</text><text x="462.5" y="352" font-size="14" fill="#0B5248" text-anchor="middle">vs. baseline</text></g>
-<g id="kpi3"><rect x="555" y="305" width="169" height="63" stroke="#338375" fill="#E8F6F2"/><text x="639.5" y="332" font-size="15" fill="#0B5248" font-weight="700" text-anchor="middle">Months of supply</text><text x="639.5" y="352" font-size="14" fill="#0B5248" text-anchor="middle">vs. baseline</text></g>
+<g id="kpi0"><rect x="24" y="305" width="169" height="63" stroke="#338375" fill="#E8F6F2"/><text x="108.5" y="332" font-size="15" fill="#0B5248" font-weight="700" text-anchor="middle">Sale price</text><text x="108.5" y="352" font-size="14" fill="#0B5248" text-anchor="middle">at horizon end</text></g>
+<g id="kpi1"><rect x="201" y="305" width="169" height="63" stroke="#338375" fill="#E8F6F2"/><text x="285.5" y="332" font-size="15" fill="#0B5248" font-weight="700" text-anchor="middle">Homes sold</text><text x="285.5" y="352" font-size="14" fill="#0B5248" text-anchor="middle">at horizon end</text></g>
+<g id="kpi2"><rect x="378" y="305" width="169" height="63" stroke="#338375" fill="#E8F6F2"/><text x="462.5" y="332" font-size="15" fill="#0B5248" font-weight="700" text-anchor="middle">Inventory</text><text x="462.5" y="352" font-size="14" fill="#0B5248" text-anchor="middle">at horizon end</text></g>
+<g id="kpi3"><rect x="555" y="305" width="169" height="63" stroke="#338375" fill="#E8F6F2"/><text x="639.5" y="332" font-size="15" fill="#0B5248" font-weight="700" text-anchor="middle">Months of supply</text><text x="639.5" y="352" font-size="14" fill="#0B5248" text-anchor="middle">at horizon end</text></g>
 <g id="actions"><rect x="740" y="466" width="316" height="57" fill="#E9EFF7" stroke="#7891AA"/>
 <text x="898" y="499.5" font-size="15" font-weight="700" text-anchor="middle" fill="#143550" >Analyze scenario   ·   Reset</text>
 </g>
 <g id="chart"><rect x="24" y="381" width="700" height="142" fill="#F3F7FA" stroke="#7190A7"/>
 <text x="374" y="435" font-size="16" font-weight="700" text-anchor="middle" fill="#102F49" >Monthly trend    ·    Indicator selector</text>
-<text x="374" y="457" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >Dashed reference line · Solid estimate · Shaded difference</text>
-<text x="374" y="479" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >Change date marker · Estimated difference · Horizon</text>
+<text x="374" y="457" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >Dashed reference line · Solid estimate · Price band</text>
+<text x="374" y="479" font-size="15" font-weight="400" text-anchor="middle" fill="#102F49" >Starting month · Endpoint difference · Horizon</text>
 </g>
-<g id="notice"><rect x="740" y="536" width="316" height="44" fill="#FFF8E9" stroke="#B88737" stroke-dasharray="5 3"/>
-<text x="898" y="563" font-size="14" font-weight="700" text-anchor="middle" fill="#714B11" >Statistical engine disconnected</text>
+<g id="notice"><rect x="740" y="536" width="316" height="44" fill="#E8F6F2" stroke="#338375"/>
+<text x="898" y="563" font-size="14" font-weight="700" text-anchor="middle" fill="#0B5248" >Python engine · Render Free</text>
 </g>
-<text x="24" y="563" font-size="15" font-weight="400" text-anchor="start" fill="#48647D" >Desktop overview translated from the Spanish interface. All displayed values are illustrative.</text>
+<text x="24" y="563" font-size="15" font-weight="400" text-anchor="start" fill="#48647D" >Dashboard labels translated from Spanish. The starting month and the projection endpoint are distinct.</text>
 </svg>

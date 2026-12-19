@@ -1,5 +1,9 @@
 # Change history
 
+## Visual documentation · v16
+
+- Added [five synthetic browser captures](docs/integration/release-v16.md#visual-walkthrough), including one price edit and the unavailable-analysis state. Reviewed [eight diagrams](docs/diagrams/README.md) against the release. No application changes.
+
 ## 2026-12-19 UTC · [Public release 16](docs/integration/release-v16.md)
 
 - Replaced v15 at the existing address after retaining its source. Deployed the [pinned Python revision](https://github.com/djavello/SWFL-Calculadora-de-Escenarios/commit/94fc221d628be63e169ef7e5d439af23774b736c) on Render Free.

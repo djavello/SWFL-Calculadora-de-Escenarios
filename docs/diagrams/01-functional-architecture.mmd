@@ -12,11 +12,11 @@ config:
 block-beta
   columns 3
   %% Dashboard Functional Architecture
-  %% The public prototype and the audited Python engine are separate. The interface shows illustrative comparisons.
-  context["Scenario selection<br/>9 cities or all cities<br/>4, 5 or 6 months · Change date"]
+  %% The Sites Worker connects the public interface to the Python engine on Render.
+  context["Scenario selection<br/>One of nine cities<br/>Starting month · 4, 5 or 6 months"]
   controls["Seven interactive controls<br/>Numeric inputs and sliders<br/>Analyze or reset"]
-  display["Illustrative comparison<br/>14 indicator bars · 4 KPI cards<br/>Monthly reference and estimate"]
-  boundary["Integration pending verification<br/>The dashboard states that the statistical engine is disconnected. Two indicator definitions differ."]:3
+  display["Scenario comparison<br/>14 indicator bars · 4 KPI cards<br/>Monthly reference and estimate"]
+  boundary["Sites Worker · Authenticated requests to FastAPI on Render<br/>Without edits, compare estimates with the cutoff. With edits, use the selected month’s baseline."]:3
   base["Reference scenario<br/>Reconstructed monthly history<br/>Hypothetical city baseline"]
   solver["Mathematical engine<br/>Conditional covariance model<br/>Weighted responses and bounds"]
   output["14 housing indicators<br/>7 editable · 6 conditional<br/>1 derived · Months of supply"]
@@ -26,7 +26,7 @@ block-beta
   solver --> output
   classDef core fill:#F3F7FA,stroke:#7190A7,color:#102F49
   classDef verified fill:#E8F6F2,stroke:#338375,color:#0B5248
-  classDef pending fill:#FFF8E9,stroke:#B88737,color:#714B11,stroke-dasharray:5 3
+  classDef pending fill:#FFF8E9,stroke:#B88737,color:#0B5248,stroke-dasharray:5 3
   class context,controls,base,solver core
   class display,output verified
-  class boundary pending
+  class boundary verified
