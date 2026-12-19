@@ -1,4 +1,4 @@
-"""Authenticated synthetic deployment of the approved calculator."""
+"""Authenticated deployment of the approved calculator."""
 from fastapi import HTTPException, BackgroundTasks
 from pydantic import BaseModel, ConfigDict, Field
 from threading import Lock
@@ -12,26 +12,6 @@ from functools import lru_cache
 
 import numpy as np
 
-def options(x):
-    last=x[-1]
-    pull=(x[-6:].mean()-last)*(1-.65**np.arange(1,7))
-    annual=x[-12:-6]-x[-13]
-    return last+np.stack([pull, .5*annual, .5*pull+.25*annual, .25*pull, .125*annual, (x[-12:].mean()-last)*(1-.65**np.arange(1,7))])
-
-
-def fit(x):
-    x=np.asarray(x,float)
-    if len(x)<23 or not np.all(np.isfinite(x) & (x>0)):
-        raise ValueError("Incomplete price history")
-    errors=np.array([options(x[:i])-x[i:i+6] for i in range(len(x)-10,len(x)-5)])
-    ref=np.array([x[i-1]-x[i:i+6] for i in range(len(x)-10,len(x)-5)])
-    def score(a):
-        return np.stack([abs(a).mean((0,2)),np.sqrt((a*a).mean((0,2)))],axis=-1)
-    metrics=score(errors[:,:,3:])
-    baseline=score(ref[:,None,3:])[0]
-    index=int(np.argmin((metrics/np.maximum(baseline,1)).mean(1)))
-    return options(x)[index],index,metrics,baseline,errors[:,index,:],ref
-
 class DatedScenario(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid", allow_inf_nan=False)
     city: str
@@ -43,7 +23,16 @@ class DatedScenario(BaseModel):
 last='2026-10'
 starts=tuple(add_month(last,i) for i in range(-3,6))
 
-extend=audit.extend_six_months
+from swfl_forecasting_etapa7 import candidate
+
+def extend(records, choices, cutoff):
+    future = audit.extend_six_months(records, choices, cutoff)
+    history = np.asarray([records[t] for t in sorted(records) if t <= cutoff])
+    for h in range(1, 7):
+        row = future[add_month(cutoff, h)]
+        for col in (5, 11):  # Stage 7 engine order, not UI order
+            row[col] = candidate(history[:, col], len(history)-1, h, "mixto")
+    return future
 
 @lru_cache(maxsize=len(starts))
 def build(start):
@@ -51,21 +40,27 @@ def build(start):
     data={c:{m:r.copy() for m,r in rec.items() if m<=cutoff}
           for c,rec in app.state.model.data.items()}
     choices,_=audit.calibration(data)
+    future={c:extend(rec,choices,cutoff) for c,rec in data.items()}
     if start>last:
-        # Use only the original projected sequence up to the chosen month.
-        data={c:{m:v for m,v in extend(rec,choices,last).items() if m<=start}
-              for c,rec in data.items()}
-    future={c:extend(rec,choices,start) for c,rec in data.items()}
+        # Keep all months in the first approved block. Continue only past April.
+        future={c:extend(rec,choices,add_month(last,6)) for c,rec in future.items()}
     return audit.ConservativeScenarioEngine(future, train_end=cutoff)
 
 @lru_cache(maxsize=9*len(starts))
 def widths(city,start):
-    rec=build(start).data[city]
-    x=np.asarray([rec[m][0] for m in sorted(rec) if m<=min(last,start)])
-    fc={i:fit(x[:i])[0] for i in range(23,len(x))}
-    return {add_month(start,h):float(np.quantile(
-        [abs(x[i+h-1]-p[h-1]) for i,p in fc.items() if i+h<=len(x)],.8))
-        for h in range(1,7)}
+    # Stage 7 calibration origins. Never use a projected price as an observation.
+    cutoff=min(last,start)
+    rec=app.state.model.data[city]
+    origins=[add_month('2025-01',i) for i in range(10)]
+    out={}
+    for h in range(1,12):
+        target=add_month(cutoff,h)
+        if target>add_month(start,6):break
+        errors=[abs(float(rec[add_month(m,h)][0]-rec[m][0]))
+                for m in origins if add_month(m,h)<=cutoff]
+        if len(errors)==len(origins):
+            out[target]=float(np.quantile(errors,.8))
+    return out
 
 def entry(row):
     return dict(month=row['mes'],baseline={f.key:row['base'][audit.DISPLAY[f.index]] for f in FIELDS},
