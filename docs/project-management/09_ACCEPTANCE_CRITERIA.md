@@ -1,5 +1,9 @@
 # Acceptance Criteria
 
+## [Release 20 · E20](../integration/release-v20.md)
+
+Passed in the private suite for the tested inputs across nine cities and two languages. Each edited question uses the selected month, keeps all changes visible and compares with the same-month baseline. Three public Cape Coral examples matched the private results. See E20 for coverage limits.
+
 ## [Release 17 · E17](../integration/release-v17.md)
 
 Passed in synthetic tests. Switching languages preserves the active tab, selected indicator, scenario values and controls without a new calculation request. A separate live check confirmed visible value continuity on Overview.

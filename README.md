@@ -1,10 +1,10 @@
 # SWFL Real Estate Data — Scenario Lab
 
-**[Open Scenario Lab · public v17](https://swfl-calculadora-escenarios-dayron.cloudygate16.chatgpt.site/)** · [User guide and release evidence](docs/integration/release-v17.md) · [Change history](CHANGELOG.md)
+**[Open Scenario Lab · public v20](https://swfl-calculadora-escenarios-dayron.cloudygate16.chatgpt.site/)** · [User guide and release evidence](docs/integration/release-v20.md) · [Change history](CHANGELOG.md)
 
 Choose **EN** for English or **ES** for Spanish in the header. Switching languages keeps your scenario and active tab. The browser remembers your language when local storage is available.
 
-Nine cities, seven controls, fourteen indicators and four-, five- or six-month projections. Without edits, estimated months are compared with October 2026. After an edit, both values refer to the selected month. Interpretation runs independently of Gemini. Free-tier testing for Relationships remains pending.
+Nine cities, seven controls, fourteen indicators and four-, five- or six-month projections. Without edits, estimated months are compared with October 2026. After an edit, both values refer to the selected month. Interpretation runs independently of Gemini. Relationships compares cities. Statistics answers questions for the selected city and month.
 
 **Can a housing analyst explore a change in inventory or sales when the available observations cover overlapping three-month windows?** Scenario Lab follows that question from data reconstruction to a tested scenario calculator for nine Southwest Florida cities.
 
@@ -12,7 +12,17 @@ Nine cities, seven controls, fourteen indicators and four-, five- or six-month p
 
 The most useful result came from comparing models against a simple benchmark. Ridge regression improved on the first forecast for 8 of 14 indicators, yet beat repeating the last month for only 6. The calculator therefore asks what would change **given a user’s assumptions**. The baseline is hypothetical.
 
-## Visual walkthrough from v16
+## Statistics in v20
+
+**What changes when you edit a second or third input?** Select a city and month, change a starting value and open [Statistics](https://swfl-calculadora-escenarios-dayron.cloudygate16.chatgpt.site/#estadisticas). The highlighted question uses the values you set and asks about an outcome you left open. The comparison stays in that month, even when the chart projects six months ahead.
+
+| One adjustment | Three adjustments |
+| --- | --- |
+| [![Price edit with sales as the outcome](docs/screenshots/v20/single.png)](docs/screenshots/v20/single.png) | [![Price, sales and new listings with inventory as the outcome](docs/screenshots/v20/combined.png)](docs/screenshots/v20/combined.png) |
+
+These local Chrome captures use synthetic **Test0** inputs in the English v20 interface. In the second example, 138 homes remain available, yet supply falls from 2.60 to 2.49 months because the simulated sales pace is higher. [Read the example and production checks](docs/integration/release-v20.md).
+
+## Archived walkthrough from v16
 
 These browser captures use **synthetic Test0 inputs** in the release 16 interface. The Spanish labels match the product. No real city records appear. Select an image to inspect it at full size.
 
@@ -38,9 +48,9 @@ The dashed lines show [human oversight and generative AI assistance](AI_ASSISTED
 
 ## Dashboard Architecture
 
-![Live production architecture](docs/diagrams/04-production-v16.svg)
+![Production architecture at release 16](docs/diagrams/04-production-v16.svg)
 
-[Current release and runtime scope](docs/integration/release-v17.md) · [Editable source](docs/diagrams/04-production-v16.mmd)
+[Current release and runtime scope](docs/integration/release-v20.md) · [Editable source](docs/diagrams/04-production-v16.mmd)
 
 The next three diagrams explain the user workflow, Python calculation and desktop layout in release 16.
 
@@ -66,7 +76,7 @@ The [conservative engine](swfl_motor_escenarios_conservador_etapa7.py) estimates
 
 [Open SVG](docs/diagrams/03-ui-layout.svg) · [Editable Mermaid source](docs/diagrams/03-ui-layout.mmd)
 
-The desktop diagram translates the Spanish Overview labels into English. The [current screenshots](#version-16-in-pictures) show all four tabs. The [archived prototype](docs/diagrams/dashboard.jpg) is retained only as historical evidence.
+The desktop diagram translates the Spanish Overview labels into English. The [archived captures](#archived-walkthrough-from-v16) show the four original tabs. [Statistics](#statistics-in-v20) is the fifth tab. The [archived prototype](docs/diagrams/dashboard.jpg) is retained only as historical evidence.
 
 ## Project Management
 

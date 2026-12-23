@@ -1,5 +1,9 @@
 # Project Timeline
 
+## [Release 20 · E20](../integration/release-v20.md)
+
+Cross-city comparisons arrived in v18. Version 19 added Statistics and shared dates. On 23 December 2026 UTC, v20 moved edited questions to the selected month. The public URL was retained.
+
 ## [Release 17 · E17](../integration/release-v17.md)
 
 On 22 December 2026 at 20:51 EST (23 December 01:51 UTC), Sites recorded successful deployment of the bilingual calculator at the existing URL.

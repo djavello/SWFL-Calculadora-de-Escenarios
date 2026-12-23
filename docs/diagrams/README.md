@@ -1,5 +1,7 @@
 # Release 16 · Visual evidence register
 
+**Historical scope.** The eight diagrams below describe v16. See the [v20 five-tab guide](../integration/release-v20.md) for the current workflow and Statistics screenshots.
+
 [Dashboard walkthrough](../integration/release-v16.md#visual-walkthrough) · [Release evidence](../integration/release-v16.md#evidence-and-limits) · [Management records](../project-management/README.md)
 
 The four technical views below separate research, user actions, computation and layout. The runtime view identifies where those computations run. The management views record delivery milestones, not elapsed effort.

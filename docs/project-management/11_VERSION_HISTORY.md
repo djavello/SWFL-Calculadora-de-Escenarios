@@ -1,5 +1,9 @@
 # Version History
 
+## [Release 20 · E20](../integration/release-v20.md)
+
+Sites v20 was published on 23 December 2026 UTC. It retains the v18 cross-city comparison and v19 shared month, and updates Statistics to answer current-month scenarios using the existing Python results.
+
 ## [Release 17 · E17](../integration/release-v17.md)
 
 Public v17 added English and Spanish selection on 23 December 2026 UTC. Sites revision `54d7f5c` retained the v16 calculation service and v3 dataset.

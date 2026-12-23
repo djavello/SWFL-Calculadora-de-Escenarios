@@ -4,15 +4,18 @@
 
 ## Current order
 
-The public calculator is operational. The remaining runtime check is conditional on free quota. Historical evidence gaps do not reopen completed work.
+The public calculator is operational. Version 20 is live. The optional AI experiment is outside the release path. Historical evidence gaps do not reopen completed work.
 
 | Order / ID | Outcome and next action | Status | Dependency | Acceptance · evidence |
 | --- | --- | --- | --- | --- |
+| Release 20 | Answer single and combined adjustments in the selected month in English and Spanish | Complete | Same-month baseline | [E20](../integration/release-v20.md) |
+| Release 19 | Add Statistics and share the starting month across tabs | Complete | Shared scenario state | [E20](../integration/release-v20.md) |
+| Release 18 | Compare scenarios across cities in Relationships | Complete | Existing engine | [E20](../integration/release-v20.md) |
 | Release 17 | Switch between English and Spanish while preserving scenario state | Complete | Release 16 | [E17](../integration/release-v17.md) |
 | Release 16 | Publish the integrated calculator and confirm both comparison modes | Complete | PB04–PB06 | [E16](../integration/release-v16.md) |
-| 1 · Relationships | Test Gemini Flash with synthetic inputs only. Check support for claims, latency, cache reuse and fallback. | Pending | Free quota, no billing | Record actual responses and validation. Real inputs require separate permission. |
+| 1 · Optional Gemini pilot | Test Gemini Flash with synthetic inputs only. Check support for claims, latency, cache reuse and fallback. | Deferred | Free quota, no billing | Record actual responses and validation. Real inputs require separate permission. |
 | 2 · PB07 | Seek dated early-stage records and review notes. Update chronology only where supported. | Pending evidence | Source availability | AC12 · E06 |
-| 3 · Future visualizations | Further visualization changes are outside v16. | Deferred | Data rights and design review | Separate approval |
+| 3 · Future visualizations | Further visualization changes are outside v20. | Deferred | Data rights and design review | Separate approval |
 | 4 · Future indicators | Evaluate proposed additions beyond the current fourteen only after a model and contract review. | Deferred | Methodology and source evidence | Separate approval |
 | 5 · Future functionality | Assess other intervention dates and a regional aggregate only if supported by the engine. | Deferred | Model support and validation | Separate approval |
 

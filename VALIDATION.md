@@ -1,5 +1,9 @@
 # Validation evidence
 
+## [Statistics | v20](docs/integration/release-v20.md#verification-and-limits)
+
+The private suite completed 1,080 checks across nine cities in English and Spanish. Three live Cape Coral scenarios matched their private results. The public checks covered one city. The screenshots use separate synthetic inputs.
+
 ## [Language switching | v17](docs/integration/release-v17.md)
 
 Synthetic browser tests covered nine city fixtures. A live Bonita Springs check confirmed that changing language preserved visible numbers and form values. The linked record separates these checks from model validation.

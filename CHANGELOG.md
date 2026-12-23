@@ -1,5 +1,16 @@
 # Change history
 
+## [v20 | 2026-12-23 UTC](docs/integration/release-v20.md)
+
+- Statistics now answers edited scenarios for the selected month, including combinations with no historical match. The question reflects the inputs and leaves the outcome open.
+- English and Spanish cards compare the scenario with the same month's baseline. The existing projection horizon, engine and v3 source remain unchanged.
+- Added two synthetic screenshots and recorded the public checks.
+
+### Earlier milestones since v17
+
+- v19 introduced Statistics and synchronized starting dates across tabs.
+- v18 introduced the cross-city Relationships comparison.
+
 ## [v17 | 2026-12-23 UTC](docs/integration/release-v17.md)
 
 Added English and Spanish switching across all four tabs, including local interpretations and validation messages. The browser can remember the selection. Existing Gemini responses keep their original language. The public URL and calculation contract are unchanged.
