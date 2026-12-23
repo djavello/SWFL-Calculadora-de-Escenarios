@@ -1,5 +1,9 @@
 # Version History
 
+## [Release 17 · E17](../integration/release-v17.md)
+
+Public v17 added English and Spanish selection on 23 December 2026 UTC. Sites revision `54d7f5c` retained the v16 calculation service and v3 dataset.
+
 ## [Release 16 · E16](../integration/release-v16.md)
 
 Sites v15 was backed up and superseded by public v16 on 2026-12-19 UTC. Sites cc2f3a3 and Python 94fc221 identify separate artifacts. The dataset remains v3. No Git release tag is inferred.

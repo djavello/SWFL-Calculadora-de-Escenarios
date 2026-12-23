@@ -1,5 +1,9 @@
 # Validation evidence
 
+## [Language switching | v17](docs/integration/release-v17.md)
+
+Synthetic browser tests covered nine city fixtures. A live Bonita Springs check confirmed that changing language preserved visible numbers and form values. The linked record separates these checks from model validation.
+
 ## [Production scope · v16](docs/integration/release-v16.md)
 
 Release verification compared 27 complete local responses and checked Fort Myers in production. The Stage 8 counts below describe structural tests. They do not measure forecast accuracy or establish exhaustive live parity.

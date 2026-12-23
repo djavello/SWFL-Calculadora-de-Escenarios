@@ -1,5 +1,9 @@
 # Project Timeline
 
+## [Release 17 · E17](../integration/release-v17.md)
+
+On 22 December 2026 at 20:51 EST (23 December 01:51 UTC), Sites recorded successful deployment of the bilingual calculator at the existing URL.
+
 ## [Release 16 · E16](../integration/release-v16.md)
 
 2026-12-19 UTC · Server commit 94fc221 recorded at 06:24:00 UTC (01:24:00 EST). Sites v16 deployment succeeded at 06:28:03 UTC (01:28:03 EST). These are events, not work durations.

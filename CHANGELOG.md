@@ -1,5 +1,9 @@
 # Change history
 
+## [v17 | 2026-12-23 UTC](docs/integration/release-v17.md)
+
+Added English and Spanish switching across all four tabs, including local interpretations and validation messages. The browser can remember the selection. Existing Gemini responses keep their original language. The public URL and calculation contract are unchanged.
+
 ## Visual documentation · v16
 
 - Added [five synthetic browser captures](docs/integration/release-v16.md#visual-walkthrough), including one price edit and the unavailable-analysis state. Reviewed [eight diagrams](docs/diagrams/README.md) against the release. No application changes.

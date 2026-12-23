@@ -1,5 +1,9 @@
 # Acceptance Criteria
 
+## [Release 17 · E17](../integration/release-v17.md)
+
+Passed in synthetic tests. Switching languages preserves the active tab, selected indicator, scenario values and controls without a new calculation request. A separate live check confirmed visible value continuity on Overview.
+
 ## [Release 16 · E16](../integration/release-v16.md)
 
 Accepted for v16: identical complete responses for 27 local comparisons, matching reference periods across panels, preserved inputs and a live Fort Myers check. Pending separately: synthetic Gemini quality, latency, caching and fallback checks.

@@ -8,6 +8,7 @@ The public calculator is operational. The remaining runtime check is conditional
 
 | Order / ID | Outcome and next action | Status | Dependency | Acceptance · evidence |
 | --- | --- | --- | --- | --- |
+| Release 17 | Switch between English and Spanish while preserving scenario state | Complete | Release 16 | [E17](../integration/release-v17.md) |
 | Release 16 | Publish the integrated calculator and confirm both comparison modes | Complete | PB04–PB06 | [E16](../integration/release-v16.md) |
 | 1 · Relationships | Test Gemini Flash with synthetic inputs only. Check support for claims, latency, cache reuse and fallback. | Pending | Free quota, no billing | Record actual responses and validation. Real inputs require separate permission. |
 | 2 · PB07 | Seek dated early-stage records and review notes. Update chronology only where supported. | Pending evidence | Source availability | AC12 · E06 |

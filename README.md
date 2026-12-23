@@ -1,8 +1,10 @@
 # SWFL Real Estate Data — Scenario Lab
 
-**[Open Scenario Lab · public v16](https://swfl-calculadora-escenarios-dayron.cloudygate16.chatgpt.site/)** · [User guide and release evidence](docs/integration/release-v16.md) · [Change history](CHANGELOG.md)
+**[Open Scenario Lab · public v17](https://swfl-calculadora-escenarios-dayron.cloudygate16.chatgpt.site/)** · [User guide and release evidence](docs/integration/release-v17.md) · [Change history](CHANGELOG.md)
 
-Published 19 December 2026 UTC. Nine cities, seven controls, fourteen indicators and four-, five- or six-month projections. Without edits, estimated months are compared with October 2026. After an edit, both values refer to the selected month. Interpretation runs independently of Gemini. Free-tier testing for Relationships remains pending.
+Choose **EN** for English or **ES** for Spanish in the header. Switching languages keeps your scenario and active tab. The browser remembers your language when local storage is available.
+
+Nine cities, seven controls, fourteen indicators and four-, five- or six-month projections. Without edits, estimated months are compared with October 2026. After an edit, both values refer to the selected month. Interpretation runs independently of Gemini. Free-tier testing for Relationships remains pending.
 
 **Can a housing analyst explore a change in inventory or sales when the available observations cover overlapping three-month windows?** Scenario Lab follows that question from data reconstruction to a tested scenario calculator for nine Southwest Florida cities.
 
@@ -10,7 +12,7 @@ Published 19 December 2026 UTC. Nine cities, seven controls, fourteen indicators
 
 The most useful result came from comparing models against a simple benchmark. Ridge regression improved on the first forecast for 8 of 14 indicators, yet beat repeating the last month for only 6. The calculator therefore asks what would change **given a user’s assumptions**. The baseline is hypothetical.
 
-## Version 16 in pictures
+## Visual walkthrough from v16
 
 These browser captures use **synthetic Test0 inputs** in the release 16 interface. The Spanish labels match the product. No real city records appear. Select an image to inspect it at full size.
 
@@ -38,7 +40,7 @@ The dashed lines show [human oversight and generative AI assistance](AI_ASSISTED
 
 ![Live production architecture](docs/diagrams/04-production-v16.svg)
 
-[Runtime and evidence](docs/integration/release-v16.md) · [Editable source](docs/diagrams/04-production-v16.mmd)
+[Current release and runtime scope](docs/integration/release-v17.md) · [Editable source](docs/diagrams/04-production-v16.mmd)
 
 The next three diagrams explain the user workflow, Python calculation and desktop layout in release 16.
 
